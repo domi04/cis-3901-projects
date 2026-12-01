@@ -1,7 +1,6 @@
 ---
-# WRITE: What is this about, and who made it? (a title that names your topic)
-title: "WRITE: your title"
-author: "Your Name"
+title: "Setka Cup matches: sets, time of day, and home-listed wins"
+author: "Dominic Rueck"
 format:
   revealjs:
     embed-resources: true
@@ -11,25 +10,9 @@ execute:
   message: false
 ---
 
-<!--
-About 5–7 slides that show a finding (about one minute each). Copy a `##`
-block to add one. Speaker notes are public: leave them out.
-
-Edit the code in the script. The report and the slides only read it.
-- The code lives in scripts/cp_sports.R. No code is pasted here: code
-  typed into a chunk here is ignored on render (the chunk runs the
-  script's code). Fix figures in the script.
-- A figure appears by naming its chunk: copy a figure chunk below and
-  change ref.label to the chunk's name in the script (fig1 ... fig4).
-- Replace each WRITE: line with your own words, and each fig-alt with one
-  sentence on what the reader should see in YOUR figure.
--->
-
 ```{r}
 #| label: project-root
 #| include: false
-# The slides run from presentations/; this makes the code run from the
-# project folder, so the script's paths (data/...) work here too.
 knitr::opts_knit$set(root.dir = normalizePath(".."))
 ```
 
@@ -53,68 +36,54 @@ knitr::read_chunk("scripts/cp_sports.R")
 #|   - fig1
 #|   - fig2
 #|   - fig3
-#|   - fig4
-#|   - pathb
 ```
 
 ## Question(s)
 
-<!-- Your questions, naming the outcome and the groups compared. -->
-
-WRITE: your questions.
+1. Does mean sets per match differ by time of day?
+2. Does mean points in set 1 differ for 3-, 4-, and 5-set matches?
+3. Does the home-listed player's win share differ by match length?
 
 ## Data
 
-<!-- Where it's from, what one row is, how many rows, what you made or
-filtered. -->
+Setka Cup table tennis (SCORE). One row = one match.
+`r scales::comma(nrow(sports))` rows; after moves, `r scales::comma(nrow(prepared))`.
 
-WRITE: where the data are from and what one row is. My file has
-`r scales::comma(nrow(sports))` rows; after my data moves,
-`r scales::comma(nrow(prepared))`.
-
-## WRITE: finding 1 headline
-
-<!-- State the finding in one sentence as this slide's heading, then the
-figure. -->
+## Mean sets and time of day
 
 ```{r}
 #| label: finding-1
 #| ref.label: fig1
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Mean sets near four in each time band with a zoomed y-axis."
 ```
 
-## WRITE: finding 2 headline
+## Points in set 1: spread vs means
 
 ```{r}
 #| label: finding-2
 #| ref.label: fig2
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Jittered match totals versus resampled means by sets played."
 ```
 
-## WRITE: finding 3 headline
-
-<!-- Two questions? You can remove this slide. -->
+## Home-listed win rate by sets
 
 ```{r}
 #| label: finding-3
 #| ref.label: fig3
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three bars near 50 percent with a dashed reference line."
 ```
 
 ## What it shows, and its limits
 
-<!-- Differences, not causes; small groups; what the data can't tell us. -->
-
-- WRITE: what the figures show (differences, not causes).
-- WRITE: which groups are small (their n), and what the data can't tell us.
+- Differences are small; plots show what is in this sample, not universal rules.
+- Home-listed is not necessarily the player at home.
+- Player names are not shown (privacy).
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the audience.
+Scheduling and match format may matter less for competitiveness than assumed if sets and win rates barely move with time of day.
 
 ## Sources and AI use
 
-<!-- Data citation, any new tool, one-line AI statement (or "none"). -->
-
-- WRITE: data citation (APA), and any new package (Path B).
-- WRITE: "AI use: I used [tool] to [what for]." or "AI use: none."
+- Cassidy, G. (2024). Setka table tennis dataset. SCORE. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html
+- AI use: none.

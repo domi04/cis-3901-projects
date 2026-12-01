@@ -242,6 +242,24 @@ simulate_plot <- function(p, view = "Red-green (deuteranopia)") {
   out + labs(caption = paste("Simulated:", view))
 }
 
+# make_clouds(data, group, value): individual values and 200 resampled means.
+make_clouds <- function(data, group, value) {
+  values <- data %>%
+    transmute(group = as.character({{ group }}), value = {{ value }}) %>%
+    drop_na()
+  set.seed(3901)
+  means <- values %>%
+    group_by(group) %>%
+    summarize(value = list(replicate(200, mean(sample(value,
+                                                       replace = TRUE)))),
+              .groups = "drop") %>%
+    unnest(value)
+  bind_rows(
+    mutate(values, kind = "Individual values"),
+    mutate(means, kind = "Resampled means")
+  )
+}
+
 ## ---- data ----
 put_in_place("sports.csv")
 
@@ -285,22 +303,36 @@ show_columns(sports)
 #   it).
 
 ## ---- move1 ----
-# Why my question needs this: ___
-move1 <- sports
-# Example: move1 <- sports %>% filter(...)
-# show_change(sports, move1, group = ...)
+# Why my question needs this: sets played and set-1 points are the groups and
+# values for Q2; home win is the outcome for Q3.
+move1 <- sports %>%
+  mutate(
+    sets = Sets_P1 + Sets_P2,
+    points_set1 = P1_G1 + P2_G1,
+    home_won = HomeWinner == 1
+  )
+show_change(sports, move1, group = "sets")
 
 ## ---- move2 ----
-# Why my question needs this: ___
-move2 <- move1
-# Example: move2 <- move1 %>% mutate(...)
-# show_change(move1, move2, group = ...)
+# Why my question needs this: Q1 compares mean sets across time-of-day bands.
+move2 <- move1 %>%
+  mutate(
+    hour = as.numeric(str_split(Time, ":", simplify = TRUE)[, 1]),
+    time_band = if_else(
+      hour < 11, "Early (before 11:00)",
+      if_else(hour < 16, "Middle (11:00-15:59)", "Late (16:00 and after)")
+      ),
+    time_band = factor(
+      time_band,
+      levels = c("Early (before 11:00)", "Middle (11:00-15:59)", "Late (16:00 and after)")
+    ),
+    sets_f = factor(sets, levels = c(3, 4, 5))
+  )
+show_change(move1, move2, group = "time_band")
 
 ## ---- move3 ----
-# Why my question needs this: ___
+# Why my question needs this: no rows removed; all matches stay in the table.
 move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
 
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
@@ -327,15 +359,80 @@ prepared <- move3
 # checks out of them (the report shows every color check for you).
 
 ## ---- fig1 ----
-fig1 <- NULL
+fig1_rates <- prepared %>%
+  group_by(time_band) %>%
+  summarise(
+    n = n(),
+    mean_sets = mean(sets),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    band_n = paste0(time_band, "\n(n = ", scales::comma(n), ")"),
+    label = paste0(round(mean_sets, 2), " sets")
+  )
+
+fig1 <- ggplot(fig1_rates, aes(x = band_n, y = mean_sets)) +
+  geom_col(fill = "#31688E") +
+  geom_text(aes(label = label), vjust = -0.5) +
+  coord_cartesian(ylim = c(3.92, 4.08)) +
+  labs(
+    title = "Mean sets per match barely changes across time-of-day bands",
+    subtitle = "Setka Cup table tennis matches; y-axis zoomed so small gaps are not exaggerated",
+    x = "Time of day",
+    y = "Mean sets per match"
+  )
+
 show_plot(fig1)
 
 ## ---- fig2 ----
-fig2 <- NULL
+fig2_clouds <- prepared %>%
+  filter(points_set1 > 0) %>%
+  make_clouds(sets_f, points_set1)
+
+fig2 <- ggplot(fig2_clouds, aes(x = group, y = value)) +
+  geom_jitter(width = 0.12, height = 0, alpha = 0.06) +
+  facet_wrap(~ kind) +
+  labs(
+    title = paste0(
+      "Points in set 1 differ only slightly across 3-, 4-, and 5-set ",
+      "matches compared with match-to-match spread"
+    ),
+    subtitle = "Same y-axis in both panels (individual matches and resampled means)",
+    x = "Sets played in the match",
+    y = "Points in set 1 (both players)"
+  )
+
 show_plot(fig2)
 
 ## ---- fig3 ----
-fig3 <- NULL
+fig3_data <- prepared %>%
+  add_count(sets_f, name = "sets_n") %>%
+  mutate(sets_lab = paste0(sets_f, " sets\n(n = ", scales::comma(sets_n), ")"))
+
+fig3_rates <- fig3_data %>%
+  group_by(sets_lab, sets_f) %>%
+  summarise(
+    n = n(),
+    rate = mean(home_won),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    label = paste0(scales::percent(rate, accuracy = 0.1), "\n(n = ", scales::comma(n), ")")
+  )
+
+fig3 <- ggplot(fig3_rates, aes(x = sets_lab, y = rate, fill = sets_f)) +
+  geom_col(width = 0.65) +
+  geom_hline(yintercept = 0.5, linetype = "dashed", linewidth = 0.4, color = "gray30") +
+  geom_text(aes(label = label), vjust = -0.3, lineheight = 0.9, show.legend = FALSE) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 0.62)) +
+  scale_fill_viridis_d(end = 0.8, name = "Sets played") +
+  labs(
+    title = "The home-listed player wins about half of matches at every match length",
+    subtitle = "Dashed line marks 50%; labels show rate and n",
+    x = "Sets played in the match",
+    y = "Share of matches won by home-listed player (%)"
+  )
+
 show_plot(fig3)
 
 ## ---- fig4 ----
@@ -346,12 +443,16 @@ show_plot(fig4)
 ## ---- fig_before ----
 # Before and after (task 4): the earlier version of one of your figures
 # (your GP13 version counts). The report shows it beside the final one.
-fig_before <- NULL
+fig_before <- prepared %>%
+  ggplot(aes(y = sets_f, fill = home_won)) +
+  geom_bar(position = "fill") +
+  labs(x = "Share of the group", y = "Sets played", fill = "Home player won")
+
 show_plot(fig_before)
 
 ## ---- color-checks ----
 # The color check for every colored figure (the report shows it).
-for (name in c("fig1", "fig2", "fig3", "fig4")) {
+for (name in c("fig1", "fig2", "fig3")) { # removed fig4 since i dont have a fourth figure and the function was throwing an error
   if (length(plotted_colors(get(name))) >= 2) {
     cat("\n", name, ": ", sep = "")
     print(color_check(get(name)))

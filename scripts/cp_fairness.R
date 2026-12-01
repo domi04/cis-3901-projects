@@ -285,22 +285,36 @@ show_columns(fairness)
 #   it).
 
 ## ---- move1 ----
-# Why my question needs this: ___
-move1 <- fairness
-# Example: move1 <- fairness %>% filter(...)
-# show_change(fairness, move1, group = ...)
+# Why my question needs this: Q1–Q3 compare rates of a 5+ day stay, so each
+# encounter needs a yes/no outcome and readable emergency labels.
+move1 <- fairness %>%
+  mutate(
+    long_stay = time_in_hospital >= 5,
+    emergency = if_else(
+      had_emergency,
+      "Prior-year emergency visit",
+      "No prior-year emergency visit"
+    )
+  )
+show_change(fairness, move1, group = "age")
 
 ## ---- move2 ----
-# Why my question needs this: ___
-move2 <- move1
-# Example: move2 <- move1 %>% mutate(...)
-# show_change(move1, move2, group = ...)
+# Why my question needs this: age order and gender labels for Q2 panels; keep
+# Unknown/Invalid out of panels but still in the data (n = 2).
+move2 <- move1 %>%
+  mutate(
+    age = factor(age,levels = c("30 years or younger", "30-60 years", "Over 60 years")),
+    gender_panel = if_else(
+      gender == "Female", "Women",
+      if_else(gender == "Male", "Men", NA)
+    )
+  )
+show_change(move1, move2, group = "gender")
 
 ## ---- move3 ----
-# Why my question needs this: ___
+# Why my question needs this: no rows removed; all questions use the same
+# encounter-level table.
 move3 <- move2
-# Example: move3 <- move2 %>% filter(...)
-# show_change(move2, move3, group = ...)
 
 ## ---- prepared ----
 # Your figures use prepared: the data after your moves (as is until then).
@@ -327,15 +341,101 @@ prepared <- move3
 # checks out of them (the report shows every color check for you).
 
 ## ---- fig1 ----
-fig1 <- NULL
+fig1_data <- prepared %>%
+  add_count(age, name = "age_n") %>%
+  mutate(age_lab = paste0(age, "\n(n = ", scales::comma(age_n), ")"))
+
+fig1 <- fig1_data %>%
+  ggplot(aes(y = age_lab, fill = long_stay)) +
+  geom_bar(position = "fill") +
+  scale_x_continuous(labels = scales::percent) +
+  scale_fill_manual(
+    values = c("#440154", "#21908C"),
+    labels = c("Stay under 5 days", "Stay of 5+ days"),
+    name = "Outcome"
+  ) +
+  labs(
+    title = "Longer hospital stays are more common in older age groups",
+    subtitle = "Diabetes Hospital encounters (n = 5,000)",
+    x = "Share of encounters in the age group (%)",
+    y = NULL
+  )
+
 show_plot(fig1)
 
 ## ---- fig2 ----
-fig2 <- NULL
+fig2_rates <- prepared %>%
+  filter(!is.na(gender_panel)) %>%
+  add_count(gender_panel, name = "panel_n") %>%
+  mutate(panel = paste0(gender_panel, " (n = ", scales::comma(panel_n), ")")) %>%
+  group_by(panel, age) %>%
+  summarise(n = n(), rate = mean(long_stay), .groups = "drop")
+
+fig2 <- ggplot(fig2_rates, aes(x = age, y = rate, fill = age)) +
+  geom_col() +
+  facet_wrap(vars(panel)) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 0.5)) +
+  scale_fill_viridis_d(end = 0.8) +
+  labs(
+    title = "The age gap in long stays appears for both women and men",
+    subtitle = paste0(
+      "Unknown/Invalid gender: 2 encounters (not shown). ",
+      "Same y-axis in every panel."
+    ),
+    x = "Age group",
+    y = "Share with a stay of 5+ days (%)",
+    fill = "Age group"
+  ) + 
+  # remove the x labels since they are already in the legend
+  theme(
+    axis.text.x = element_blank()
+  )
+
 show_plot(fig2)
 
 ## ---- fig3 ----
-fig3 <- NULL
+fig3_rates <- prepared %>%
+  group_by(age, emergency) %>%
+  summarise(
+    n = n(),
+    rate = mean(long_stay),
+    .groups = "drop"
+  ) %>%
+  mutate(
+    label = paste0(
+      scales::percent(rate, accuracy = 0.1),
+      "\nn = ", scales::comma(n)
+    )
+  )
+
+fig3 <- ggplot(
+  fig3_rates,
+  aes(x = age, y = rate, color = emergency, shape = emergency)
+) +
+  geom_point(
+    size = 3.5,
+    position = position_dodge(width = 0.7)
+  ) +
+  geom_text(
+    aes(label = label),
+    position = position_dodge(width = 0.7),
+    vjust = -0.6,
+    lineheight = 0.9,
+    size = 3,
+    show.legend = FALSE
+  ) +
+  scale_x_discrete(labels = scales::label_wrap(12)) +
+  scale_y_continuous(labels = scales::percent, limits = c(0, 1)) +
+  scale_color_viridis_d(end = 0.8) +
+  labs(
+    title = "Prior-year emergency visits align with higher long-stay rates in middle age, not clearly in the oldest group",
+    subtitle = "Yes = had_emergency; two points per age group; percent and n on each point",
+    x = "Age group",
+    y = "Share with a stay of 5+ days (%)",
+    color = "Emergency in prior year",
+    shape = "Emergency in prior year"
+  )
+
 show_plot(fig3)
 
 ## ---- fig4 ----
@@ -346,12 +446,16 @@ show_plot(fig4)
 ## ---- fig_before ----
 # Before and after (task 4): the earlier version of one of your figures
 # (your GP13 version counts). The report shows it beside the final one.
-fig_before <- NULL
+fig_before <- prepared %>%
+  ggplot(aes(y = age, fill = long_stay)) +
+  geom_bar(position = "fill") +
+  labs(x = "Share of the group", y = NULL, fill = "Has the outcome")
+
 show_plot(fig_before)
 
 ## ---- color-checks ----
 # The color check for every colored figure (the report shows it).
-for (name in c("fig1", "fig2", "fig3", "fig4")) {
+for (name in c("fig1", "fig2", "fig3")) { # removed fig4 since i dont have a fourth figure and the function was throwing an error
   if (length(plotted_colors(get(name))) >= 2) {
     cat("\n", name, ": ", sep = "")
     print(color_check(get(name)))

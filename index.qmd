@@ -7,6 +7,6 @@ This site holds my reports and slides for the CIS-3901 Challenge Projects (Fairn
 
 Dominic Rueck
 
-- **Reports:** [Fairness Data report](reports/fairness_report.qmd) · [Sports Data report](reports/sports_report.qmd)
-- **Slides:** [Fairness Data slides](presentations/fairness_slides.qmd) · [Sports Data slides](presentations/sports_slides.qmd)
+- **Reports:** [Fairness Data report](reports/cp_fairness_report.qmd) · [Sports Data report](reports/cp_sports_report.qmd)
+- **Slides:** [Fairness Data slides](presentations/cp_fairness_slides.qmd) · [Sports Data slides](presentations/cp_sports_slides.qmd)
 - **Example:** [penguin report](example/penguins_report.qmd) · [penguin slides](example/penguins_slides.qmd)

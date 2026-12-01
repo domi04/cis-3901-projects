@@ -1,7 +1,7 @@
 ---
 title: "Challenge Project: Fairness Data"
 subtitle: "CIS-3901 · Challenge Project"
-author: "Your Name"
+author: "Dominic Rueck"
 date: today
 format:
   html:
@@ -26,16 +26,12 @@ ignored. Fix the code in the script.
 ```{r}
 #| label: project-root
 #| include: false
-# The report runs from reports/; this makes the code run from the project
-# folder, so the script's paths (data/...) work here too.
 knitr::opts_knit$set(root.dir = normalizePath(".."))
 ```
 
 ```{r}
 #| label: read-script
 #| include: false
-# All the code lives in the script. Each empty chunk below takes the code
-# with that "## ---- name ----" label there, and shows it with its output.
 knitr::read_chunk("scripts/cp_fairness.R")
 ```
 
@@ -49,34 +45,19 @@ knitr::read_chunk("scripts/cp_fairness.R")
 #| include: false
 ```
 
-<!--
-How to use this template
-- Replace every line that starts with "WRITE:" with your own sentences.
-- Replace "Your Name" above (a first name or initials is fine: this page is
-  public).
-- Replace each fig-alt with one sentence on what the reader should see in
-  YOUR figure.
-- Change code only in the script, never here: code typed into a chunk here
-  is ignored on render (the chunk runs the script's code).
-- Render, then commit and push (project page).
--->
-
 ## Questions
 
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
-
-1. WRITE:
-2. WRITE:
+1. Of each age group, what share of encounters involved a hospital stay of 5 days or more?
+2. Does the age difference in the share of stays of 5 or more days hold for both women and men?
+3. Does the share of stays of 5 or more days differ between patients with and without an emergency visit in the year before (`had_emergency`), and does that difference hold in each age group?
 
 ### Changes from my approved proposal
 
-WRITE: one line for each change, and why; or "None".
+Q3 was replaced by my instructor because my original Q3 overlapped another student's question. The new Q3 uses prior-year emergency visits instead of a lab-procedure comparison plot.
 
 ## Data
 
-WRITE: where the data come from (cite them in Sources), what one row is,
-and how many rows.
+The Diabetes 130-US Hospitals dataset (see Sources) lists hospital encounters for people with diabetes. Each row is one encounter. The tidy file has 5,000 rows and 22 columns, including age, gender, length of stay, and whether the patient had an emergency visit in the prior year.
 
 ```{r}
 #| label: data
@@ -88,17 +69,15 @@ and how many rows.
 #| label: move1
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I added a `long_stay` indicator (`time_in_hospital >= 5`) and readable labels for `had_emergency`, because all three questions compare rates of long stays.
 
 ### Data move 2
-
-<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
 
 ```{r}
 #| label: move2
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I fixed the age order and created `gender_panel` labels for Q2. Unknown/Invalid gender stays in the data but is excluded from the gender panels.
 
 ### Data move 3
 
@@ -106,7 +85,7 @@ What it does and why my question needs it: WRITE:
 #| label: move3
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: No rows were removed; every question uses the same encounter-level table after the first two moves.
 
 ```{r}
 #| label: prepared
@@ -115,66 +94,49 @@ What it does and why my question needs it: WRITE:
 
 ## Figures
 
-### WRITE: Figure 1 headline (the finding, in one sentence)
+### Longer hospital stays are more common in older age groups
 
 ```{r}
 #| label: fig1
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Horizontal bars for three age groups show the share of encounters with a stay of 5 or more days rising from about one quarter in the youngest group to about 41 percent in the group over 60, with each group's n in the y-axis labels."
 ```
 
-Grammar line: WRITE:
+Grammar line: Rate within each age group, with n on the axis.
 
-What it shows: WRITE:
+What it shows: About 25% of encounters in the youngest age group lasted 5+ days, compared with about 33% in the middle group and about 41% in the oldest group (n = 141, 1,511, and 3,348).
 
-### WRITE: Figure 2 headline
+### The age gap in long stays appears for both women and men
 
 ```{r}
 #| label: fig2
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Two side-by-side bar panels for women and men show the share with a 5+ day stay rising with age in each panel, using the same y-axis from 0 to 50 percent."
 ```
 
-Grammar line: WRITE:
+Grammar line: Faceted bars, fixed y-axis, fill and x-position by age (color is not the only cue).
 
-What it shows: WRITE:
+What it shows: In both panels, rates rise from younger to older age groups. The pattern is similar for women and men. Two encounters with Unknown/Invalid gender are noted in the subtitle and omitted from the panels.
 
-### WRITE: Figure 3 headline
+### Prior-year emergency visits and long stays, by age group
 
 ```{r}
 #| label: fig3
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three age groups on the x-axis with two dodged points each for no and yes prior-year emergency visit, percent and n on each point, shape and color in the legend only, and a 0-100 percent y-axis."
 ```
 
-Grammar line: WRITE:
+Grammar line: Age on the x-axis (second cue); Yes/No emergency by shape and color; rates on a 0–100% axis.
 
-What it shows: WRITE:
-
-### WRITE: Figure 4 headline
-
-<!-- Figure 4 is optional: delete this section if you don't use it. -->
-
-```{r}
-#| label: fig4
-#| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
-```
-
-Grammar line: WRITE:
-
-What it shows: WRITE:
+What it shows: In the middle age group, encounters with a prior-year emergency visit have a higher long-stay rate than those without. In the youngest group the emergency group is small (n = 22). In the oldest group the gap is small.
 
 ## Integrity audit
 
-<!-- One row per final figure: at least two of the 14 codes (project page,
-Reference), one fix you made, and why. -->
-
 | Figure | Codes it meets (at least two) | One fix I made | Why |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| fig1 | I4, P2, D3 | Added percent axis, headline title, and n in y labels | Rates need a common 0–100% scale and every group's n |
+| fig2 | I6, D4, P2 | Faceted by gender with the same y limits | Shows whether the age pattern holds compared across sexes without color alone |
+| fig3 | I4, I6, D4 | Shape and color for emergency status, paired dots per age | Answers "compared to what" within each age band for readers who do not rely on color |
 
 ### Color check
 
@@ -185,52 +147,38 @@ Reference), one fix you made, and why. -->
 
 ### Before and after
 
-<!-- Left: fig_before (the earlier version, in the script). Right: the
-final version: change fig1 in ref.label below to the figure it matches. -->
-
 ```{r}
 #| label: before-and-after
 #| ref.label: [fig_before, fig1]
 #| echo: false
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "WRITE: one sentence on the earlier version"
-#|   - "WRITE: one sentence on the final version"
+#|   - "Unlabeled horizontal bars by age with a generic axis title only."
+#|   - "The same chart with a finding headline, percent axis, n labels, and legend titles."
 ```
 
-How the change alters what a reader sees: WRITE:
-
-## Path B (only if you chose it)
-
-<!-- Path A? Delete this section. -->
-
-```{r}
-#| label: pathb
-#| echo: false
-```
-
-How my new tool fits the grammar of graphics: WRITE:
+How the change alters what a reader sees: The first version names columns but not the finding. The final version states the age pattern in the title, uses percents on the x-axis, and puts each age group's n on the y-axis so group size is visible.
 
 ## Limits
 
-WRITE: differences, not causes; small groups (with their n); what the data
-can't tell us.
+These plots show associations, not causes. The youngest age group is small (n = 141). `had_emergency` is a yes/no flag for the prior year, not a measure of severity on this visit. The data do not include why patients stayed longer or whether age and emergency status act together.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the reader.
+Long hospital stays affect patients and hospitals. If older patients and some emergency-history groups have higher long-stay rates, planners may want to look at discharge support, but only after checking whether differences hold in fuller data and in causal studies.
 
 ## Sources
 
-WRITE: APA references for your dataset (Fairlearn and the original source)
-and for any new package (Path B).
+Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US hospitals for years 1999–2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J
+
+Course slides, Module 12–14 (rates within groups with n, integrity codes). I used these for the rate calculations and audit table.
+
+https://stackoverflow.com/questions/35090883/remove-all-of-x-axis-labels-in-ggplot (How to remove all of the x-axis labels in ggplot)
 
 ## Acknowledgments
 
-WRITE: people who helped (a classmate, a tutor), or "None".
+None.
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never
-here: project page.)
+I used AI to help me refine the plot for fig3.

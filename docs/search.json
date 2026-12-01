@@ -28,160 +28,6 @@
     "text": "Limitations\nProvenance, small groups, and what the data cannot tell us."
   },
   {
-    "objectID": "reports/sports_report.html",
-    "href": "reports/sports_report.html",
-    "title": "Sports Data report: your title here",
-    "section": "",
-    "text": "Which question do you ask about your sport, and why does it matter? Name the groups (your grouping variable) that you compare."
-  },
-  {
-    "objectID": "reports/sports_report.html#question-and-context",
-    "href": "reports/sports_report.html#question-and-context",
-    "title": "Sports Data report: your title here",
-    "section": "",
-    "text": "Which question do you ask about your sport, and why does it matter? Name the groups (your grouping variable) that you compare."
-  },
-  {
-    "objectID": "reports/sports_report.html#data",
-    "href": "reports/sports_report.html#data",
-    "title": "Sports Data report: your title here",
-    "section": "2. Data",
-    "text": "2. Data\nSource and APA citation (from the dataset’s page in the SCORE Sports Data Repository), what one row represents, and the sample size.\n\n\nCode\nlibrary(tidyverse)\n\n# Read the tidy CSV that your script in scripts/ wrote to data/tidy/\nmy_data &lt;- read_csv(\"../data/tidy/your_file.csv\")"
-  },
-  {
-    "objectID": "reports/sports_report.html#tidying-summary",
-    "href": "reports/sports_report.html#tidying-summary",
-    "title": "Sports Data report: your title here",
-    "section": "3. Tidying summary",
-    "text": "3. Tidying summary\nSummarize in a few sentences which problems you fixed and how; link to your script, for example scripts/02_tidy_sports.R."
-  },
-  {
-    "objectID": "reports/sports_report.html#figures",
-    "href": "reports/sports_report.html#figures",
-    "title": "Sports Data report: your title here",
-    "section": "4. Figures",
-    "text": "4. Figures\nThree figures. Under each, explain your design choices (geom, mappings, scales, facets, colors). Give each figure fig-cap and fig-alt."
-  },
-  {
-    "objectID": "reports/sports_report.html#what-the-figures-show",
-    "href": "reports/sports_report.html#what-the-figures-show",
-    "title": "Sports Data report: your title here",
-    "section": "5. What the figures show",
-    "text": "5. What the figures show\nDescribe the patterns and differences that the figures show."
-  },
-  {
-    "objectID": "reports/sports_report.html#limitations",
-    "href": "reports/sports_report.html#limitations",
-    "title": "Sports Data report: your title here",
-    "section": "6. Limitations",
-    "text": "6. Limitations\nProvenance of the data, small groups (fewer than 30 rows), and what the data cannot tell us."
-  },
-  {
-    "objectID": "reports/sports_report.html#references",
-    "href": "reports/sports_report.html#references",
-    "title": "Sports Data report: your title here",
-    "section": "7. References",
-    "text": "7. References\nAPA references: the dataset, the SCORE Sports Data Repository, and any other sources you used."
-  },
-  {
-    "objectID": "reports/sports_report.html#ai-use-statement",
-    "href": "reports/sports_report.html#ai-use-statement",
-    "title": "Sports Data report: your title here",
-    "section": "8. AI-use statement",
-    "text": "8. AI-use statement\nState whether and how you used AI tools, following the course policy."
-  },
-  {
-    "objectID": "example/penguins_slides.html#gentoo-flippers-average-2127-mm-longer-than-the-rest",
-    "href": "example/penguins_slides.html#gentoo-flippers-average-2127-mm-longer-than-the-rest",
-    "title": "Do penguin species differ in flipper length?",
-    "section": "Gentoo flippers average 21–27 mm longer than the rest",
-    "text": "Gentoo flippers average 21–27 mm longer than the rest\n\n\nFigure 1: Flipper length by species. Each point is one penguin; each box shows the middle half of a species, and the line inside it is the median."
-  },
-  {
-    "objectID": "example/penguins_slides.html#what-this-does-and-doesnt-show",
-    "href": "example/penguins_slides.html#what-this-does-and-doesnt-show",
-    "title": "Do penguin species differ in flipper length?",
-    "section": "What this does and doesn’t show",
-    "text": "What this does and doesn’t show\n\nIt shows differences in flipper length between three species.\nThese are 344 penguins measured on 3 islands near Palmer Station, Antarctica, in 2007–2009; 2 have no flipper measurement.\nData source: Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data (R package). https://allisonhorst.github.io/palmerpenguins/ License: CC0."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "CIS-3901 Projects",
-    "section": "",
-    "text": "This site holds my reports and slides for the CIS-3901 Challenge Projects (Fairness Data and Sports Data).\nDominic Rueck\n\nReports: Fairness Data report · Sports Data report\nSlides: Fairness Data slides · Sports Data slides\nExample: penguin report · penguin slides"
-  },
-  {
-    "objectID": "example/penguins_report.html",
-    "href": "example/penguins_report.html",
-    "title": "Do penguin species differ in flipper length?",
-    "section": "",
-    "text": "Code: read the data and compute the numbers\nlibrary(tidyverse)\n\npenguins &lt;- read_csv(\"../data/example/penguins.csv\", show_col_types = FALSE)\n\n# Mean flipper length per species (2 penguins have no measurement)\nflipper_means &lt;- penguins %&gt;%\n  filter(!is.na(flipper_length_mm)) %&gt;%\n  group_by(species) %&gt;%\n  summarise(mean_mm = mean(flipper_length_mm))\n\nmean_of &lt;- function(sp) flipper_means %&gt;% filter(species == sp) %&gt;% pull(mean_mm)\ngentoo_vs_chinstrap_mm &lt;- mean_of(\"Gentoo\") - mean_of(\"Chinstrap\")\ngentoo_vs_adelie_mm &lt;- mean_of(\"Gentoo\") - mean_of(\"Adelie\")\n\nn_penguins &lt;- nrow(penguins)\nn_islands &lt;- n_distinct(penguins$island)\nn_no_flipper &lt;- sum(is.na(penguins$flipper_length_mm))\nfirst_year &lt;- min(penguins$year)\nlast_year &lt;- max(penguins$year)\n\n\n\n\nCode: make the figure\nset.seed(3901)  # same jitter on every render\npenguins %&gt;%\n  filter(!is.na(flipper_length_mm)) %&gt;%\n  ggplot(aes(x = species, y = flipper_length_mm, color = species)) +\n  geom_boxplot(outlier.shape = NA, width = 0.5) +\n  geom_jitter(width = 0.15, alpha = 0.5, size = 1.5) +\n  scale_color_viridis_d(end = 0.7) +\n  labs(\n    title = \"Gentoo penguins have the longest flippers\",\n    x = \"Species\",\n    y = \"Flipper length (mm)\"\n  ) +\n  theme_minimal(base_size = 14) +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\nFigure 1: Flipper length by species. Each point is one penguin; each box shows the middle half of a species, and the line inside it is the median.\n\n\n\n\n\nFinding. Gentoo penguins have the longest flippers, on average about 21 mm longer than Chinstrap and 27 mm longer than Adelie penguins.\nLimitation. These are 344 penguins measured on 3 islands near Palmer Station, Antarctica, in 2007–2009; 2 have no flipper measurement.\nData source. Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data (R package). https://allisonhorst.github.io/palmerpenguins/ License: CC0."
-  },
-  {
-    "objectID": "reports/fairness_report.html",
-    "href": "reports/fairness_report.html",
-    "title": "Fairness Data report: your title here",
-    "section": "",
-    "text": "Which question do you ask, and why does it matter? Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare."
-  },
-  {
-    "objectID": "reports/fairness_report.html#question-and-context",
-    "href": "reports/fairness_report.html#question-and-context",
-    "title": "Fairness Data report: your title here",
-    "section": "",
-    "text": "Which question do you ask, and why does it matter? Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare."
-  },
-  {
-    "objectID": "reports/fairness_report.html#data",
-    "href": "reports/fairness_report.html#data",
-    "title": "Fairness Data report: your title here",
-    "section": "2. Data",
-    "text": "2. Data\nSource and APA citation (from your dataset’s card in data/fairness/), what one row represents, and the sample size.\n\n\nCode\nlibrary(tidyverse)\n\n# Read the tidy CSV that your script in scripts/ wrote to data/tidy/\nmy_data &lt;- read_csv(\"../data/tidy/your_file.csv\")"
-  },
-  {
-    "objectID": "reports/fairness_report.html#tidying-summary",
-    "href": "reports/fairness_report.html#tidying-summary",
-    "title": "Fairness Data report: your title here",
-    "section": "3. Tidying summary",
-    "text": "3. Tidying summary\nSummarize in a few sentences which problems you fixed and how; link to your script, for example scripts/01_tidy_fairness.R."
-  },
-  {
-    "objectID": "reports/fairness_report.html#figures",
-    "href": "reports/fairness_report.html#figures",
-    "title": "Fairness Data report: your title here",
-    "section": "4. Figures",
-    "text": "4. Figures\nThree figures comparing the groups. Under each, explain your design choices (geom, mappings, scales, facets, colors). Give each figure fig-cap and fig-alt."
-  },
-  {
-    "objectID": "reports/fairness_report.html#what-the-figures-show",
-    "href": "reports/fairness_report.html#what-the-figures-show",
-    "title": "Fairness Data report: your title here",
-    "section": "5. What the figures show",
-    "text": "5. What the figures show\nDescribe the differences between groups that the figures show. Describe differences, not causes: these data cannot show that belonging to a group causes an outcome."
-  },
-  {
-    "objectID": "reports/fairness_report.html#limitations",
-    "href": "reports/fairness_report.html#limitations",
-    "title": "Fairness Data report: your title here",
-    "section": "6. Limitations",
-    "text": "6. Limitations\nProvenance of the data, small groups (fewer than 30 rows; see your dataset card), and what the data cannot tell us."
-  },
-  {
-    "objectID": "reports/fairness_report.html#references",
-    "href": "reports/fairness_report.html#references",
-    "title": "Fairness Data report: your title here",
-    "section": "7. References",
-    "text": "7. References\nAPA references: the dataset, Fairlearn, and any other sources you used."
-  },
-  {
-    "objectID": "reports/fairness_report.html#ai-use-statement",
-    "href": "reports/fairness_report.html#ai-use-statement",
-    "title": "Fairness Data report: your title here",
-    "section": "8. AI-use statement",
-    "text": "8. AI-use statement\nState whether and how you used AI tools, following the course policy."
-  },
-  {
     "objectID": "presentations/fairness_slides.html#question",
     "href": "presentations/fairness_slides.html#question",
     "title": "Fairness Data: your title here",
@@ -210,53 +56,60 @@
     "text": "Limitations\nProvenance, small groups, and what the data cannot tell us."
   },
   {
-    "objectID": "reports/gp12_report.html",
-    "href": "reports/gp12_report.html",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "",
-    "text": "Fairness: Diabetes Hospital. Each row is one hospital encounter. There are 5,000 rows. Sports: Setka Cup table tennis. Each row is one match between two players. There are 10,000 rows.\n\nput_in_place(\"fairness.csv\", \"data/tidy\")\nput_in_place(\"sports.csv\", \"data/sports\")\n\nfairness &lt;- read_csv(\"data/tidy/fairness.csv\", show_col_types = FALSE)\nsports &lt;- read_csv(\"data/sports/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness) || looks_damaged(sports)) {\n  stop(\"One of your data files looks damaged (each row in one column): it \",\n       \"may have been re-saved by a spreadsheet app. Ask your instructor \",\n       \"for a fresh copy.\", call. = FALSE)\n}\n\n# Your columns\nglimpse(fairness)\n\nRows: 5,000\nColumns: 22\n$ encounter_id        &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,…\n$ race                &lt;chr&gt; \"AfricanAmerican\", \"Caucasian\", \"AfricanAmerican\",…\n$ gender              &lt;chr&gt; \"Male\", \"Male\", \"Male\", \"Male\", \"Female\", \"Female\"…\n$ age                 &lt;chr&gt; \"Over 60 years\", \"30-60 years\", \"Over 60 years\", \"…\n$ time_in_hospital    &lt;dbl&gt; 5, 3, 3, 3, 4, 5, 4, 7, 3, 6, 4, 5, 6, 2, 4, 11, 4…\n$ num_lab_procedures  &lt;dbl&gt; 56, 70, 81, 12, 2, 64, 9, 55, 43, 31, 80, 71, 61, …\n$ num_procedures      &lt;dbl&gt; 0, 6, 2, 1, 2, 1, 0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0,…\n$ num_medications     &lt;dbl&gt; 15, 24, 17, 19, 13, 9, 8, 7, 13, 11, 14, 19, 8, 22…\n$ number_diagnoses    &lt;dbl&gt; 5, 9, 9, 7, 6, 6, 6, 7, 7, 7, 9, 9, 5, 3, 9, 9, 9,…\n$ primary_diagnosis   &lt;chr&gt; \"Other\", \"Other\", \"Other\", \"Other\", \"Other\", \"Othe…\n$ max_glu_serum       &lt;chr&gt; \"None\", \"None\", \"None\", \"Norm\", \"None\", \"None\", \"&gt;…\n$ A1Cresult           &lt;chr&gt; \"None\", \"None\", \"&gt;7\", \"None\", \"None\", \"None\", \"Non…\n$ insulin             &lt;chr&gt; \"Steady\", \"No\", \"Up\", \"No\", \"No\", \"No\", \"No\", \"No\"…\n$ change              &lt;chr&gt; \"Ch\", \"No\", \"Ch\", \"No\", \"No\", \"No\", \"Ch\", \"No\", \"C…\n$ diabetesMed         &lt;chr&gt; \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"N…\n$ medicare            &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FAL…\n$ medicaid            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, F…\n$ had_emergency       &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FA…\n$ had_inpatient_days  &lt;lgl&gt; TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE…\n$ had_outpatient_days &lt;lgl&gt; FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE, FAL…\n$ readmitted          &lt;chr&gt; \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"NO\"…\n$ readmit_30_days     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,…\n\nglimpse(sports)\n\nRows: 7,851\nColumns: 18\n$ X          &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …\n$ Date       &lt;chr&gt; \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2…\n$ Time       &lt;time&gt; 01:05:00, 01:25:00, 01:35:00, 01:55:00, 02:05:00, 02:30:00…\n$ Player1    &lt;chr&gt; \"Marchuk M.\", \"Sokolov S.\", \"Samofal Y.\", \"Kyilo V.\", \"Poly…\n$ Player2    &lt;chr&gt; \"Polysynskyi M.\", \"Sachuk S.\", \"Bambutsa R.\", \"Chernyshov D…\n$ Sets_P1    &lt;dbl&gt; 3, 0, 3, 3, 3, 2, 3, 3, 0, 2, 3, 3, 3, 3, 0, 2, 3, 3, 3, 1,…\n$ Sets_P2    &lt;dbl&gt; 1, 3, 1, 1, 0, 3, 1, 2, 3, 3, 0, 2, 2, 2, 3, 3, 2, 2, 1, 3,…\n$ P1_G1      &lt;dbl&gt; 11, 12, 4, 6, 12, 11, 11, 11, 9, 9, 11, 11, 11, 11, 3, 10, …\n$ P2_G1      &lt;dbl&gt; 8, 14, 11, 11, 10, 9, 8, 8, 11, 11, 6, 7, 5, 7, 11, 12, 5, …\n$ P1_G2      &lt;dbl&gt; 11, 8, 11, 11, 11, 11, 11, 7, 9, 5, 13, 12, 13, 11, 3, 8, 1…\n$ P2_G2      &lt;dbl&gt; 6, 11, 5, 1, 9, 9, 7, 11, 11, 11, 11, 10, 11, 5, 11, 11, 8,…\n$ P1_G3      &lt;dbl&gt; 6, 5, 11, 15, 11, 5, 3, 11, 8, 11, 11, 5, 7, 9, 9, 11, 9, 1…\n$ P2_G3      &lt;dbl&gt; 11, 11, 6, 13, 6, 11, 11, 3, 11, 7, 3, 11, 11, 11, 11, 7, 1…\n$ P1_G4      &lt;dbl&gt; 11, NA, 11, 11, NA, 10, 11, 9, NA, 11, NA, 6, 8, 8, NA, 11,…\n$ P2_G4      &lt;dbl&gt; 8, NA, 9, 7, NA, 12, 9, 11, NA, 6, NA, 11, 11, 11, NA, 5, 1…\n$ P1_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 0, NA, 11, NA, 9, NA, 11, 11, 12, NA, 8…\n$ P2_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 11, NA, 9, NA, 11, NA, 9, 8, 10, NA, 11…\n$ HomeWinner &lt;dbl&gt; 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0,…\n\n# PART A · FAIRNESS ==========================================================\n\n# A0 · Your group and your outcome ------------------------------------------\n# Session 1, slide 17: \"My outcome is time_in_hospital &gt;= 5. My group is age\"\n# YOUR TURN: replace \"replace me\" with your group column (no quotes), and\n# FALSE with a TRUE/FALSE condition for your outcome. Examples (use YOUR\n# columns; the Guided Project page lists them for every class dataset):\n#   group = sex,           has_outcome = income == \"&gt;50K\"\n#   group = age,           has_outcome = readmit_30_days == 1"
+    "objectID": "presentations/cp_fairness_slides.html#questions",
+    "href": "presentations/cp_fairness_slides.html#questions",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "Question(s)",
+    "text": "Question(s)\n\nWhat share of encounters in each age group lasted 5+ days?\nDoes that age pattern hold for women and men?\nDo prior-year emergency visits relate to long-stay rates, within each age group?"
   },
   {
-    "objectID": "reports/gp12_report.html#my-data",
-    "href": "reports/gp12_report.html#my-data",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "",
-    "text": "Fairness: Diabetes Hospital. Each row is one hospital encounter. There are 5,000 rows. Sports: Setka Cup table tennis. Each row is one match between two players. There are 10,000 rows.\n\nput_in_place(\"fairness.csv\", \"data/tidy\")\nput_in_place(\"sports.csv\", \"data/sports\")\n\nfairness &lt;- read_csv(\"data/tidy/fairness.csv\", show_col_types = FALSE)\nsports &lt;- read_csv(\"data/sports/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness) || looks_damaged(sports)) {\n  stop(\"One of your data files looks damaged (each row in one column): it \",\n       \"may have been re-saved by a spreadsheet app. Ask your instructor \",\n       \"for a fresh copy.\", call. = FALSE)\n}\n\n# Your columns\nglimpse(fairness)\n\nRows: 5,000\nColumns: 22\n$ encounter_id        &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,…\n$ race                &lt;chr&gt; \"AfricanAmerican\", \"Caucasian\", \"AfricanAmerican\",…\n$ gender              &lt;chr&gt; \"Male\", \"Male\", \"Male\", \"Male\", \"Female\", \"Female\"…\n$ age                 &lt;chr&gt; \"Over 60 years\", \"30-60 years\", \"Over 60 years\", \"…\n$ time_in_hospital    &lt;dbl&gt; 5, 3, 3, 3, 4, 5, 4, 7, 3, 6, 4, 5, 6, 2, 4, 11, 4…\n$ num_lab_procedures  &lt;dbl&gt; 56, 70, 81, 12, 2, 64, 9, 55, 43, 31, 80, 71, 61, …\n$ num_procedures      &lt;dbl&gt; 0, 6, 2, 1, 2, 1, 0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0,…\n$ num_medications     &lt;dbl&gt; 15, 24, 17, 19, 13, 9, 8, 7, 13, 11, 14, 19, 8, 22…\n$ number_diagnoses    &lt;dbl&gt; 5, 9, 9, 7, 6, 6, 6, 7, 7, 7, 9, 9, 5, 3, 9, 9, 9,…\n$ primary_diagnosis   &lt;chr&gt; \"Other\", \"Other\", \"Other\", \"Other\", \"Other\", \"Othe…\n$ max_glu_serum       &lt;chr&gt; \"None\", \"None\", \"None\", \"Norm\", \"None\", \"None\", \"&gt;…\n$ A1Cresult           &lt;chr&gt; \"None\", \"None\", \"&gt;7\", \"None\", \"None\", \"None\", \"Non…\n$ insulin             &lt;chr&gt; \"Steady\", \"No\", \"Up\", \"No\", \"No\", \"No\", \"No\", \"No\"…\n$ change              &lt;chr&gt; \"Ch\", \"No\", \"Ch\", \"No\", \"No\", \"No\", \"Ch\", \"No\", \"C…\n$ diabetesMed         &lt;chr&gt; \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"N…\n$ medicare            &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FAL…\n$ medicaid            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, F…\n$ had_emergency       &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FA…\n$ had_inpatient_days  &lt;lgl&gt; TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE…\n$ had_outpatient_days &lt;lgl&gt; FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE, FAL…\n$ readmitted          &lt;chr&gt; \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"NO\"…\n$ readmit_30_days     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,…\n\nglimpse(sports)\n\nRows: 7,851\nColumns: 18\n$ X          &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …\n$ Date       &lt;chr&gt; \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2…\n$ Time       &lt;time&gt; 01:05:00, 01:25:00, 01:35:00, 01:55:00, 02:05:00, 02:30:00…\n$ Player1    &lt;chr&gt; \"Marchuk M.\", \"Sokolov S.\", \"Samofal Y.\", \"Kyilo V.\", \"Poly…\n$ Player2    &lt;chr&gt; \"Polysynskyi M.\", \"Sachuk S.\", \"Bambutsa R.\", \"Chernyshov D…\n$ Sets_P1    &lt;dbl&gt; 3, 0, 3, 3, 3, 2, 3, 3, 0, 2, 3, 3, 3, 3, 0, 2, 3, 3, 3, 1,…\n$ Sets_P2    &lt;dbl&gt; 1, 3, 1, 1, 0, 3, 1, 2, 3, 3, 0, 2, 2, 2, 3, 3, 2, 2, 1, 3,…\n$ P1_G1      &lt;dbl&gt; 11, 12, 4, 6, 12, 11, 11, 11, 9, 9, 11, 11, 11, 11, 3, 10, …\n$ P2_G1      &lt;dbl&gt; 8, 14, 11, 11, 10, 9, 8, 8, 11, 11, 6, 7, 5, 7, 11, 12, 5, …\n$ P1_G2      &lt;dbl&gt; 11, 8, 11, 11, 11, 11, 11, 7, 9, 5, 13, 12, 13, 11, 3, 8, 1…\n$ P2_G2      &lt;dbl&gt; 6, 11, 5, 1, 9, 9, 7, 11, 11, 11, 11, 10, 11, 5, 11, 11, 8,…\n$ P1_G3      &lt;dbl&gt; 6, 5, 11, 15, 11, 5, 3, 11, 8, 11, 11, 5, 7, 9, 9, 11, 9, 1…\n$ P2_G3      &lt;dbl&gt; 11, 11, 6, 13, 6, 11, 11, 3, 11, 7, 3, 11, 11, 11, 11, 7, 1…\n$ P1_G4      &lt;dbl&gt; 11, NA, 11, 11, NA, 10, 11, 9, NA, 11, NA, 6, 8, 8, NA, 11,…\n$ P2_G4      &lt;dbl&gt; 8, NA, 9, 7, NA, 12, 9, 11, NA, 6, NA, 11, 11, 11, NA, 5, 1…\n$ P1_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 0, NA, 11, NA, 9, NA, 11, 11, 12, NA, 8…\n$ P2_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 11, NA, 9, NA, 11, NA, 9, 8, 10, NA, 11…\n$ HomeWinner &lt;dbl&gt; 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0,…\n\n# PART A · FAIRNESS ==========================================================\n\n# A0 · Your group and your outcome ------------------------------------------\n# Session 1, slide 17: \"My outcome is time_in_hospital &gt;= 5. My group is age\"\n# YOUR TURN: replace \"replace me\" with your group column (no quotes), and\n# FALSE with a TRUE/FALSE condition for your outcome. Examples (use YOUR\n# columns; the Guided Project page lists them for every class dataset):\n#   group = sex,           has_outcome = income == \"&gt;50K\"\n#   group = age,           has_outcome = readmit_30_days == 1"
+    "objectID": "presentations/cp_fairness_slides.html#data",
+    "href": "presentations/cp_fairness_slides.html#data",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "Data",
+    "text": "Data\nDiabetes Hospital encounters (UCI / Fairlearn package). One row = one encounter. 5,000 rows; after moves, 5,000 rows."
   },
   {
-    "objectID": "reports/gp12_report.html#part-a-fairness",
-    "href": "reports/gp12_report.html#part-a-fairness",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "Part A · Fairness",
-    "text": "Part A · Fairness\nMy group: Age My outcome: time_in_hospital &gt;= 5.\nQuestion A: “Of each age group, what share has the outcome of time_in_hospital &gt;= 5?” Question B: “Of everyone with time_in_hospital &gt;= 5, what share is each age group?”\n\nA0 · My group and my outcome\n\na_data &lt;- fairness %&gt;%\n  mutate(\n    group = age,\n    has_outcome = time_in_hospital &gt;= 5\n  )\n\na_data %&gt;%\n  count(group, has_outcome) %&gt;%\n  print(n = Inf)\n\n# A tibble: 6 × 3\n  group               has_outcome     n\n  &lt;chr&gt;               &lt;lgl&gt;       &lt;int&gt;\n1 30 years or younger FALSE         106\n2 30 years or younger TRUE           35\n3 30-60 years         FALSE        1012\n4 30-60 years         TRUE          499\n5 Over 60 years       FALSE        1962\n6 Over 60 years       TRUE         1386\n\n\n\n\nA1 · The rate within each group (question A)\n\na1 &lt;- ggplot(a_data, aes(y = group, fill = has_outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(x = \"Share of the group\", y = NULL, fill = \"Has the outcome\")\n\nshow_plot(a1)\n\n\n\n\n\n\n\nFigure 1: Share of each group with the outcome.\n\n\n\n\n\nI would guess that older people would have a longer time in the hospital, so I expect the highest rate to be in the older age groups. The plot shows that people over 60 have the highest share of time_in_hospital &gt;= 5, while people under 30 have the lowest share. People between 30 and 60 years sit in between. This makes groups of different sizes comparable because it brings all groups to the same scale instead of being different just because there is more people in one group or the other.\n\n\nA2 · Rates with their standard error\n\na2_rates &lt;- a_data %&gt;%\n  drop_na(has_outcome) %&gt;%\n  group_by(group) %&gt;%\n  summarize(\n    n = n(),\n    rate = mean(has_outcome),\n    se = sqrt(rate * (1-rate) / n)\n  )\n\na2 &lt;- ggplot(a2_rates,\n             aes(x = rate, y = group,\n                 xmin = rate - se,\n                 xmax = rate + se)) +\n  geom_pointrange() +\n  # Many groups, and the labels touch the points? Keep every group, and use\n  # vjust = -0.8, size = 3 instead of nudge_y = 0.3.\n  geom_text(aes(label = paste(\"n =\", n)), nudge_y = 0.3) +\n  labs(x = \"Rate (share of the group with the outcome)\", y = NULL)\n\nshow_plot(a2)\n\n\n\n\n\n\n\nFigure 2: Rate in each group, with ± one standard error and the group size.\n\n\n\n\n\nThe youngest group has the widest range. It tells the reader that even though the group is small, it has a high variability in th e outcome. One or two outliers can already have a significant impact on the results.\n\n\nA3 · Zoom or filter?\n\na3_table &lt;- a_data %&gt;%\n  count(group) %&gt;%\n  arrange(desc(n))\na3_table\n\n# A tibble: 3 × 2\n  group                   n\n  &lt;chr&gt;               &lt;int&gt;\n1 Over 60 years        3348\n2 30-60 years          1511\n3 30 years or younger   141\n\na3_start &lt;- 120\n\na3_counts &lt;- ggplot(a_data, aes(y = group)) +\n  geom_bar() +\n  labs(x = \"Count\", y = NULL)\n\na3_zoom &lt;- a3_counts +\n  coord_cartesian(xlim = c(a3_start, max(a3_table$n)), expand = FALSE)\n\n# A warning about removed rows here is expected (Session 2, slide 5).\na3_filter &lt;- a3_counts +\n  scale_x_continuous(limits = c(a3_start, max(a3_table$n)))\n\n# Lie Factor (Tufte, 2001, p. 57) of the zoomed plot, largest vs smallest\n# group: how many times the picture exaggerates the difference.\na3_largest &lt;- max(a3_table$n)\na3_smallest &lt;- min(a3_table$n)\na3_lie_factor &lt;-\n  ((a3_largest - a3_start) / (a3_smallest - a3_start)) /\n  (a3_largest / a3_smallest)\na3_lie_factor\n\n[1] 6.47363\n\nshow_plot(a3_counts)\nshow_plot(a3_zoom)\nshow_plot(a3_filter)\n\n\n\n\n\n\n\n\n\n\n\n(a) From 0\n\n\n\n\n\n\n\n\n\n\n\n(b) Zoomed\n\n\n\n\n\n\n\n\n\n\n\n(c) Filtered\n\n\n\n\n\n\n\nFigure 3: Counts per group: from 0, zoomed and filtered.\n\n\n\n\nThe zoomed plot’s Lie Factor (largest vs smallest group) is 6.5.\nThe first version shows the full picture with a normal scale and the whole x axis is shown from 0 up to a little more than the biggest group has. The second plot starts just slightly above the amount of the smallest group. This makes the smallest group look even less represented and is quite misleading. The third plot filters out all of the data and is therefore empty.\n\n\nA4 · Each group’s share of everyone with the outcome (question B)\n\na4_shares &lt;- a_data %&gt;%\n  filter(has_outcome) %&gt;%\n  count(group) %&gt;%\n  mutate(share = n / sum(n))\n\na4 &lt;- ggplot(a4_shares, aes(x = share, y = group)) +\n  geom_col() +\n  labs(x = \"Share of everyone with the outcome\", y = NULL)\n\nshow_plot(a4)\n\n\n\n\n\n\n\nFigure 4: Each group’s share of everyone with the outcome.\n\n\n\n\n\nThey do point in the same direction since the plots always confirm each other. Already in the beginning, the oldest group stood out which was then confirmed throughout."
+    "objectID": "presentations/cp_fairness_slides.html#longer-stays-rise-with-age",
+    "href": "presentations/cp_fairness_slides.html#longer-stays-rise-with-age",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "Longer stays rise with age",
+    "text": "Longer stays rise with age"
   },
   {
-    "objectID": "reports/gp12_report.html#part-b-sports",
-    "href": "reports/gp12_report.html#part-b-sports",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "Part B · Sports",
-    "text": "Part B · Sports\nMy group, outcome and value: group = the number of of sets played in the match, outcome = the home player won, value = the total points sccored in game 1.\n\nB0 · My group, outcome and value\n\nb_data &lt;- sports %&gt;%\n  mutate(\n    group = factor(Sets_P1 + Sets_P2),\n    has_outcome = HomeWinner == 1,\n    value = P1_G1 + P2_G1\n  )\n\nb_data %&gt;%\n  count(group, has_outcome) %&gt;%\n  print(n = Inf)\n\n# A tibble: 6 × 3\n  group has_outcome     n\n  &lt;fct&gt; &lt;lgl&gt;       &lt;int&gt;\n1 3     FALSE        1200\n2 3     TRUE         1206\n3 4     FALSE        1478\n4 4     TRUE         1449\n5 5     FALSE        1274\n6 5     TRUE         1244\n\nsummary(b_data$value)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  11.00   17.00   18.00   18.69   20.00   44.00 \n\n\n\n\nB1 · The rate within each group\n\nb1 &lt;- ggplot(b_data, aes(y = group, fill = has_outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(x = \"Share of the group\", y = \"Sets played\", fill = \"Home player won\")\n\nshow_plot(b1)\n\n\n\n\n\n\n\nFigure 5: Share of each group with the outcome.\n\n\n\n\n\nThe home player won about 50% of the matches (50.1%) in the 3-set matches, 49.5% in the 4-set matches, and 49.4% in the 5-set matches, so the link of the matches shows almost no connection to who wins. I use shares because the groups are of different sizes and it makes them comparable.\n\n\nB2 · A mean with its two spreads\n\nb2_summary &lt;- b_data %&gt;%\n  drop_na(value) %&gt;%\n  group_by(group) %&gt;%\n  summarize(\n    n = n(),\n    mean = mean(value),\n    sd = sd(value),\n    se = sd / sqrt(n)\n  )\n\nb2 &lt;- ggplot(b2_summary,\n             aes(x = mean, y = group,\n                 xmin = mean - se,\n                 xmax = mean + se)) +\n  geom_pointrange() +\n  geom_text(aes(label = paste(\"n =\", n)), nudge_y = 0.3) +\n  labs(x = \"Mean points in game 1\", y = \"Sets played\")\n\n\nshow_plot(b2)\n\n\n\n\n\n\n\nFigure 6: Mean in each group, with ± one standard error and group size.\n\n\n\n\n\n\n\n\n\nTable 1: Group size, mean, sd and se.\n\n\n\n\n\n\ngroup\nn\nmean\nsd\nse\n\n\n\n\n3\n2406\n18.460\n3.212\n0.065\n\n\n4\n2927\n18.784\n3.226\n0.060\n\n\n5\n2518\n18.795\n3.236\n0.064\n\n\n\n\n\n\n\n\nThe mean of game 1 is about 18.5 points for 3-set matches and about 18.8 points for 4- and 5-set matches, a gap of about 0.3 points. This gap is large compared to the se (each bar is only about ±0.06 points wide, and the 3-set bar does not overlap the other two), so it is unlikely to be just sampling noise. We should take from this that there is a small, fairly clear difference between the averages, not a difference that would let anyone predict the length of a match from its first game.\n\n\nB3 · Zoom or filter?\n\nb3_table &lt;- b_data %&gt;%\n  count(group) %&gt;%\n  arrange(desc(n))\nb3_table\n\n# A tibble: 3 × 2\n  group     n\n  &lt;fct&gt; &lt;int&gt;\n1 4      2927\n2 5      2518\n3 3      2406\n\nb3_start &lt;- floor(min(b3_table$n) / 2)\n\nb3_counts &lt;- ggplot(b_data, aes(y = group)) +\n  geom_bar() +\n  labs(x = \"Count\", y = \"Sets played\")\n\nb3_zoom &lt;- b3_counts +\n  coord_cartesian(xlim = c(b3_start, max(b3_table$n)), expand = FALSE)\n\nb3_filter &lt;- b3_counts +\n  scale_x_continuous(limits = c(b3_start, max(b3_table$n)))\n\nb3_lie_factor &lt;-\n  ((max(b3_table$n) - b3_start) / (min(b3_table$n) - b3_start)) /\n  (max(b3_table$n) / min(b3_table$n))\nb3_lie_factor\n\n[1] 1.177998\n\nshow_plot(b3_zoom)\nshow_plot(b3_filter)\n\n\n\n\n\n\n\n\n\n\n\n(a) Zoomed\n\n\n\n\n\n\n\n\n\n\n\n(b) Filtered\n\n\n\n\n\n\n\nFigure 7: Counts per group: zoomed and filtered.\n\n\n\n\nThe Lie Factor of your zoomed plot is 1.18. The zoomed plot makes the 4 matches seem much more common than the other two even though they are pretty close. The filtered version removes the bars completely because they start at 0, which is outside of the limits.\n\n\nB4 · Each group’s share of everyone with the outcome\n\nb4_shares &lt;- b_data %&gt;%\n  filter(has_outcome) %&gt;%\n  count(group) %&gt;%\n  mutate(share = n / sum(n))\n\nb4 &lt;- ggplot(b4_shares, aes(x = share, y = group)) +\n  geom_col() +\n  labs(x = \"Share of all home wins\", y = \"Sets played\")\n\nshow_plot(b4)\n\n\n\n\n\n\n\nFigure 8: Each group’s share of everyone with the outcome.\n\n\n\n\n\nB4 does not point in the same direction as B1. B1 shows almost no difference while B4 shows that 4-set matches have the largest share. This is more likely because there are more 4-set matches in total, so they make up the biggest part of the home wins just because they are the biggest group."
+    "objectID": "presentations/cp_fairness_slides.html#the-pattern-holds-for-women-and-men",
+    "href": "presentations/cp_fairness_slides.html#the-pattern-holds-for-women-and-men",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "The pattern holds for women and men",
+    "text": "The pattern holds for women and men"
   },
   {
-    "objectID": "reports/gp12_report.html#checks",
-    "href": "reports/gp12_report.html#checks",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "Checks",
-    "text": "Checks\n\n\n\n\nTable 2: Every task’s check, at the time this page was rendered.\n\n\n\n\n\n\ntask\nstatus\n\n\n\n\nA0\nPASS\n\n\nA1\nPASS\n\n\nA2\nPASS\n\n\nA3\nPASS\n\n\nA4\nPASS\n\n\nB0\nPASS\n\n\nB1\nPASS\n\n\nB2\nPASS\n\n\nB3\nPASS\n\n\nB4\nPASS"
+    "objectID": "presentations/cp_fairness_slides.html#emergency-visits-and-long-stays-by-age",
+    "href": "presentations/cp_fairness_slides.html#emergency-visits-and-long-stays-by-age",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "Emergency visits and long stays by age",
+    "text": "Emergency visits and long stays by age"
   },
   {
-    "objectID": "reports/gp12_report.html#ai-use",
-    "href": "reports/gp12_report.html#ai-use",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "AI use",
-    "text": "AI use\nNo AI used."
+    "objectID": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_fairness_slides.html#what-it-shows-and-its-limits",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\nDifferences in rates, not proof of cause.\nSmallest group: 30 years or younger (n = 141). Unknown gender: n = 2 (not in gender panels).\nEmergency flag is prior-year only; it does not describe this hospitalization."
   },
   {
-    "objectID": "reports/gp12_report.html#references",
-    "href": "reports/gp12_report.html#references",
-    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
-    "section": "References",
-    "text": "References\nFairness: Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999-2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.\nSports: Cassidy, G. (2024, July 17). Setka table tennis dataset – SCORE sports data repository. Scorenetwork.Org. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html"
+    "objectID": "presentations/cp_fairness_slides.html#why-it-matters",
+    "href": "presentations/cp_fairness_slides.html#why-it-matters",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "Why it matters",
+    "text": "Why it matters\nKnowing which age and history groups see more long stays can guide discharge planning, but policy needs richer data than one snapshot."
+  },
+  {
+    "objectID": "presentations/cp_fairness_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_fairness_slides.html#sources-and-ai-use",
+    "title": "Long hospital stays by age, gender, and prior emergencies",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\nClore et al. (2014). Diabetes 130-US hospitals [Dataset]. UCI. https://doi.org/10.24432/C5230J\nAI use: I used AI to help refine figures."
   },
   {
     "objectID": "reports/gp13_report.html",
@@ -322,18 +175,403 @@
     "text": "References\nFairness: Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999-2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.\nSports: Cassidy, G. (2024, July 17). Setka table tennis dataset – SCORE sports data repository. Scorenetwork.Org. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html"
   },
   {
-    "objectID": "presentations/gp13_slides.html",
-    "href": "presentations/gp13_slides.html",
-    "title": "WRITE: your title",
+    "objectID": "reports/fairness_report.html",
+    "href": "reports/fairness_report.html",
+    "title": "Fairness Data report: your title here",
     "section": "",
-    "text": "Figure 1"
+    "text": "Which question do you ask, and why does it matter? Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare."
   },
   {
-    "objectID": "presentations/gp13_slides.html#task-0-see-it-update",
-    "href": "presentations/gp13_slides.html#task-0-see-it-update",
-    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
-    "section": "Task 0: see it update",
-    "text": "Task 0: see it update\n\n\n\nFigure 1"
+    "objectID": "reports/fairness_report.html#question-and-context",
+    "href": "reports/fairness_report.html#question-and-context",
+    "title": "Fairness Data report: your title here",
+    "section": "",
+    "text": "Which question do you ask, and why does it matter? Name the groups (defined by a sensitive attribute, such as sex, race or age) whose outcomes you compare."
+  },
+  {
+    "objectID": "reports/fairness_report.html#data",
+    "href": "reports/fairness_report.html#data",
+    "title": "Fairness Data report: your title here",
+    "section": "2. Data",
+    "text": "2. Data\nSource and APA citation (from your dataset’s card in data/fairness/), what one row represents, and the sample size.\n\n\nCode\nlibrary(tidyverse)\n\n# Read the tidy CSV that your script in scripts/ wrote to data/tidy/\nmy_data &lt;- read_csv(\"../data/tidy/your_file.csv\")"
+  },
+  {
+    "objectID": "reports/fairness_report.html#tidying-summary",
+    "href": "reports/fairness_report.html#tidying-summary",
+    "title": "Fairness Data report: your title here",
+    "section": "3. Tidying summary",
+    "text": "3. Tidying summary\nSummarize in a few sentences which problems you fixed and how; link to your script, for example scripts/01_tidy_fairness.R."
+  },
+  {
+    "objectID": "reports/fairness_report.html#figures",
+    "href": "reports/fairness_report.html#figures",
+    "title": "Fairness Data report: your title here",
+    "section": "4. Figures",
+    "text": "4. Figures\nThree figures comparing the groups. Under each, explain your design choices (geom, mappings, scales, facets, colors). Give each figure fig-cap and fig-alt."
+  },
+  {
+    "objectID": "reports/fairness_report.html#what-the-figures-show",
+    "href": "reports/fairness_report.html#what-the-figures-show",
+    "title": "Fairness Data report: your title here",
+    "section": "5. What the figures show",
+    "text": "5. What the figures show\nDescribe the differences between groups that the figures show. Describe differences, not causes: these data cannot show that belonging to a group causes an outcome."
+  },
+  {
+    "objectID": "reports/fairness_report.html#limitations",
+    "href": "reports/fairness_report.html#limitations",
+    "title": "Fairness Data report: your title here",
+    "section": "6. Limitations",
+    "text": "6. Limitations\nProvenance of the data, small groups (fewer than 30 rows; see your dataset card), and what the data cannot tell us."
+  },
+  {
+    "objectID": "reports/fairness_report.html#references",
+    "href": "reports/fairness_report.html#references",
+    "title": "Fairness Data report: your title here",
+    "section": "7. References",
+    "text": "7. References\nAPA references: the dataset, Fairlearn, and any other sources you used."
+  },
+  {
+    "objectID": "reports/fairness_report.html#ai-use-statement",
+    "href": "reports/fairness_report.html#ai-use-statement",
+    "title": "Fairness Data report: your title here",
+    "section": "8. AI-use statement",
+    "text": "8. AI-use statement\nState whether and how you used AI tools, following the course policy."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html",
+    "href": "reports/cp_fairness_report.html",
+    "title": "Challenge Project: Fairness Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_fairness.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#questions",
+    "href": "reports/cp_fairness_report.html#questions",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Questions",
+    "text": "Questions\n\nOf each age group, what share of encounters involved a hospital stay of 5 days or more?\nDoes the age difference in the share of stays of 5 or more days hold for both women and men?\nDoes the share of stays of 5 or more days differ between patients with and without an emergency visit in the year before (had_emergency), and does that difference hold in each age group?\n\n\nChanges from my approved proposal\nQ3 was replaced by my instructor because my original Q3 overlapped another student’s question. The new Q3 uses prior-year emergency visits instead of a lab-procedure comparison plot."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#data",
+    "href": "reports/cp_fairness_report.html#data",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Data",
+    "text": "Data\nThe Diabetes 130-US Hospitals dataset (see Sources) lists hospital encounters for people with diabetes. Each row is one encounter. The tidy file has 5,000 rows and 22 columns, including age, gender, length of stay, and whether the patient had an emergency visit in the prior year.\n\nput_in_place(\"fairness.csv\")\n\nfairness &lt;- read_csv(\"data/fairness.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Your data describe people by sensitive attributes: describe groups\n# respectfully, and show small groups with their n.\nshow_columns(fairness)\n\n# A tibble: 22 × 4\n   column              type      values missing\n   &lt;chr&gt;               &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 encounter_id        numeric     5000       0\n 2 race                character      6       0\n 3 gender              character      3       0\n 4 age                 character      3       0\n 5 time_in_hospital    numeric       14       0\n 6 num_lab_procedures  numeric       99       0\n 7 num_procedures      numeric        7       0\n 8 num_medications     numeric       63       0\n 9 number_diagnoses    numeric       11       0\n10 primary_diagnosis   character      5       0\n11 max_glu_serum       character      4       0\n12 A1Cresult           character      4       0\n13 insulin             character      4       0\n14 change              character      2       0\n15 diabetesMed         character      2       0\n16 medicare            logical        2       0\n17 medicaid            logical        2       0\n18 had_emergency       logical        2       0\n19 had_inpatient_days  logical        2       0\n20 had_outpatient_days logical        2       0\n21 readmitted          character      3       0\n22 readmit_30_days     numeric        2       0\n\n\n\nData move 1\n\n# Why my question needs this: Q1–Q3 compare rates of a 5+ day stay, so each\n# encounter needs a yes/no outcome and readable emergency labels.\nmove1 &lt;- fairness %&gt;%\n  mutate(\n    long_stay = time_in_hospital &gt;= 5,\n    emergency = if_else(\n      had_emergency,\n      \"Prior-year emergency visit\",\n      \"No prior-year emergency visit\"\n    )\n  )\nshow_change(fairness, move1, group = \"age\")\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 3 × 4\n  age                 before after change\n  &lt;chr&gt;                &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 30 years or younger    141   141      0\n2 30-60 years           1511  1511      0\n3 Over 60 years         3348  3348      0\n\n\nWhat it does and why my question needs it: I added a long_stay indicator (time_in_hospital &gt;= 5) and readable labels for had_emergency, because all three questions compare rates of long stays.\n\n\nData move 2\n\n# Why my question needs this: age order and gender labels for Q2 panels; keep\n# Unknown/Invalid out of panels but still in the data (n = 2).\nmove2 &lt;- move1 %&gt;%\n  mutate(\n    age = factor(age,levels = c(\"30 years or younger\", \"30-60 years\", \"Over 60 years\")),\n    gender_panel = if_else(\n      gender == \"Female\", \"Women\",\n      if_else(gender == \"Male\", \"Men\", NA)\n    )\n  )\nshow_change(move1, move2, group = \"gender\")\n\nRows: 5,000 -&gt; 5,000\n# A tibble: 3 × 4\n  gender          before after change\n  &lt;chr&gt;            &lt;int&gt; &lt;int&gt;  &lt;int&gt;\n1 Female            2685  2685      0\n2 Male              2313  2313      0\n3 Unknown/Invalid      2     2      0\n\n\nWhat it does and why my question needs it: I fixed the age order and created gender_panel labels for Q2. Unknown/Invalid gender stays in the data but is excluded from the gender panels.\n\n\nData move 3\n\n# Why my question needs this: no rows removed; all questions use the same\n# encounter-level table.\nmove3 &lt;- move2\n\nWhat it does and why my question needs it: No rows were removed; every question uses the same encounter-level table after the first two moves."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#figures",
+    "href": "reports/cp_fairness_report.html#figures",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Figures",
+    "text": "Figures\n\nLonger hospital stays are more common in older age groups\n\n\n\n\n\n\n\n\n\nGrammar line: Rate within each age group, with n on the axis.\nWhat it shows: About 25% of encounters in the youngest age group lasted 5+ days, compared with about 33% in the middle group and about 41% in the oldest group (n = 141, 1,511, and 3,348).\n\n\nThe age gap in long stays appears for both women and men\n\n\n\n\n\n\n\n\n\nGrammar line: Faceted bars, fixed y-axis, fill and x-position by age (color is not the only cue).\nWhat it shows: In both panels, rates rise from younger to older age groups. The pattern is similar for women and men. Two encounters with Unknown/Invalid gender are noted in the subtitle and omitted from the panels.\n\n\nPrior-year emergency visits and long stays, by age group\n\n\n\n\n\n\n\n\n\nGrammar line: Age on the x-axis (second cue); Yes/No emergency by shape and color; rates on a 0–100% axis.\nWhat it shows: In the middle age group, encounters with a prior-year emergency visit have a higher long-stay rate than those without. In the youngest group the emergency group is small (n = 22). In the oldest group the gap is small."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#integrity-audit",
+    "href": "reports/cp_fairness_report.html#integrity-audit",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\nfig1\nI4, P2, D3\nAdded percent axis, headline title, and n in y labels\nRates need a common 0–100% scale and every group’s n\n\n\nfig2\nI6, D4, P2\nFaceted by gender with the same y limits\nShows whether the age pattern holds compared across sexes without color alone\n\n\nfig3\nI4, I6, D4\nShape and color for emergency status, paired dots per age\nAnswers “compared to what” within each age band for readers who do not rely on color\n\n\n\n\nColor check\n\n\n\nfig1: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 41.9 Yes        \n2 Red-green (protanopia)                   55   Yes        \n3 Blue-yellow (approximate)                70.4 Yes        \n\nfig2: 3 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 30.5 Yes        \n2 Red-green (protanopia)                   41.1 Yes        \n3 Blue-yellow (approximate)                29.7 Yes        \n\nfig3: 2 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 99.5 Yes        \n2 Red-green (protanopia)                  119.  Yes        \n3 Blue-yellow (approximate)                81.3 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: The first version names columns but not the finding. The final version states the age pattern in the title, uses percents on the x-axis, and puts each age group’s n on the y-axis so group size is visible."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#limits",
+    "href": "reports/cp_fairness_report.html#limits",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Limits",
+    "text": "Limits\nThese plots show associations, not causes. The youngest age group is small (n = 141). had_emergency is a yes/no flag for the prior year, not a measure of severity on this visit. The data do not include why patients stayed longer or whether age and emergency status act together."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#why-it-matters",
+    "href": "reports/cp_fairness_report.html#why-it-matters",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nLong hospital stays affect patients and hospitals. If older patients and some emergency-history groups have higher long-stay rates, planners may want to look at discharge support, but only after checking whether differences hold in fuller data and in causal studies."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#sources",
+    "href": "reports/cp_fairness_report.html#sources",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Sources",
+    "text": "Sources\nClore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US hospitals for years 1999–2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J\nCourse slides, Module 12–14 (rates within groups with n, integrity codes). I used these for the rate calculations and audit table.\nhttps://stackoverflow.com/questions/35090883/remove-all-of-x-axis-labels-in-ggplot (How to remove all of the x-axis labels in ggplot)"
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#acknowledgments",
+    "href": "reports/cp_fairness_report.html#acknowledgments",
+    "title": "Challenge Project: Fairness Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nNone."
+  },
+  {
+    "objectID": "reports/cp_fairness_report.html#ai-use",
+    "href": "reports/cp_fairness_report.html#ai-use",
+    "title": "Challenge Project: Fairness Data",
+    "section": "AI use",
+    "text": "AI use\nI used AI to help me refine the plot for fig3."
+  },
+  {
+    "objectID": "example/penguins_report.html",
+    "href": "example/penguins_report.html",
+    "title": "Do penguin species differ in flipper length?",
+    "section": "",
+    "text": "Code: read the data and compute the numbers\nlibrary(tidyverse)\n\npenguins &lt;- read_csv(\"../data/example/penguins.csv\", show_col_types = FALSE)\n\n# Mean flipper length per species (2 penguins have no measurement)\nflipper_means &lt;- penguins %&gt;%\n  filter(!is.na(flipper_length_mm)) %&gt;%\n  group_by(species) %&gt;%\n  summarise(mean_mm = mean(flipper_length_mm))\n\nmean_of &lt;- function(sp) flipper_means %&gt;% filter(species == sp) %&gt;% pull(mean_mm)\ngentoo_vs_chinstrap_mm &lt;- mean_of(\"Gentoo\") - mean_of(\"Chinstrap\")\ngentoo_vs_adelie_mm &lt;- mean_of(\"Gentoo\") - mean_of(\"Adelie\")\n\nn_penguins &lt;- nrow(penguins)\nn_islands &lt;- n_distinct(penguins$island)\nn_no_flipper &lt;- sum(is.na(penguins$flipper_length_mm))\nfirst_year &lt;- min(penguins$year)\nlast_year &lt;- max(penguins$year)\n\n\n\n\nCode: make the figure\nset.seed(3901)  # same jitter on every render\npenguins %&gt;%\n  filter(!is.na(flipper_length_mm)) %&gt;%\n  ggplot(aes(x = species, y = flipper_length_mm, color = species)) +\n  geom_boxplot(outlier.shape = NA, width = 0.5) +\n  geom_jitter(width = 0.15, alpha = 0.5, size = 1.5) +\n  scale_color_viridis_d(end = 0.7) +\n  labs(\n    title = \"Gentoo penguins have the longest flippers\",\n    x = \"Species\",\n    y = \"Flipper length (mm)\"\n  ) +\n  theme_minimal(base_size = 14) +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\nFigure 1: Flipper length by species. Each point is one penguin; each box shows the middle half of a species, and the line inside it is the median.\n\n\n\n\n\nFinding. Gentoo penguins have the longest flippers, on average about 21 mm longer than Chinstrap and 27 mm longer than Adelie penguins.\nLimitation. These are 344 penguins measured on 3 islands near Palmer Station, Antarctica, in 2007–2009; 2 have no flipper measurement.\nData source. Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data (R package). https://allisonhorst.github.io/palmerpenguins/ License: CC0."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "CIS-3901 Projects",
+    "section": "",
+    "text": "This site holds my reports and slides for the CIS-3901 Challenge Projects (Fairness Data and Sports Data).\nDominic Rueck\n\nReports: Fairness Data report · Sports Data report\nSlides: Fairness Data slides · Sports Data slides\nExample: penguin report · penguin slides"
+  },
+  {
+    "objectID": "example/penguins_slides.html#gentoo-flippers-average-2127-mm-longer-than-the-rest",
+    "href": "example/penguins_slides.html#gentoo-flippers-average-2127-mm-longer-than-the-rest",
+    "title": "Do penguin species differ in flipper length?",
+    "section": "Gentoo flippers average 21–27 mm longer than the rest",
+    "text": "Gentoo flippers average 21–27 mm longer than the rest\n\n\nFigure 1: Flipper length by species. Each point is one penguin; each box shows the middle half of a species, and the line inside it is the median."
+  },
+  {
+    "objectID": "example/penguins_slides.html#what-this-does-and-doesnt-show",
+    "href": "example/penguins_slides.html#what-this-does-and-doesnt-show",
+    "title": "Do penguin species differ in flipper length?",
+    "section": "What this does and doesn’t show",
+    "text": "What this does and doesn’t show\n\nIt shows differences in flipper length between three species.\nThese are 344 penguins measured on 3 islands near Palmer Station, Antarctica, in 2007–2009; 2 have no flipper measurement.\nData source: Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data (R package). https://allisonhorst.github.io/palmerpenguins/ License: CC0."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html",
+    "href": "reports/cp_sports_report.html",
+    "title": "Challenge Project: Sports Data",
+    "section": "",
+    "text": "ImportantEdit the code in the script. The report and the slides only read it.\n\n\n\nThe code lives in scripts/cp_sports.R. Your words (questions, findings, limits) live in the report and the slides. Keep the code chunks here empty: on render, each one runs the script’s code, so code typed into them is ignored. Fix the code in the script."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#questions",
+    "href": "reports/cp_sports_report.html#questions",
+    "title": "Challenge Project: Sports Data",
+    "section": "Questions",
+    "text": "Questions\n\nDoes the number of sets per match (3, 4, or 5) differ by the time of day when the match is played?\nDoes the mean number of points in set 1 differ between matches of 3, 4, and 5 sets?\nDoes the share of matches won by the home-listed player differ by the number of sets played?\n\n\nChanges from my approved proposal\nNone, aside from using the word sets (not “games”) everywhere, as my instructor requested."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#data",
+    "href": "reports/cp_sports_report.html#data",
+    "title": "Challenge Project: Sports Data",
+    "section": "Data",
+    "text": "Data\nThe Setka Cup table tennis dataset (SCORE Sports Data Repository; see Sources) has one row per match. My file has 7,851 matches with start time, sets won by each player, points in each game, and whether the home-listed player won.\n\nput_in_place(\"sports.csv\")\n\nsports &lt;- read_csv(\"data/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(sports)) {\n  stop(\"Your data file looks damaged (each row in one column): it may \",\n       \"have been re-saved by a spreadsheet app. Ask your instructor for a \",\n       \"fresh copy.\", call. = FALSE)\n}\n\n# Your columns (name, type, how many different values, how many missing).\n# Never put a name, bib, team or judge column in a figure, table or\n# slide: those are private people (project page, Privacy).\nshow_columns(sports)\n\n# A tibble: 18 × 4\n   column     type      values missing\n   &lt;chr&gt;      &lt;chr&gt;      &lt;int&gt;   &lt;int&gt;\n 1 X          numeric     7851       0\n 2 Date       character     29       0\n 3 Time       hms          262       0\n 4 Player1    character    551       0\n 5 Player2    character    544       0\n 6 Sets_P1    numeric        4       0\n 7 Sets_P2    numeric        4       0\n 8 P1_G1      numeric       22       0\n 9 P2_G1      numeric       23       0\n10 P1_G2      numeric       22       0\n11 P2_G2      numeric       22       0\n12 P1_G3      numeric       22       0\n13 P2_G3      numeric       21       0\n14 P1_G4      numeric       24    2403\n15 P2_G4      numeric       23    2403\n16 P1_G5      numeric       22    5333\n17 P2_G5      numeric       20    5333\n18 HomeWinner numeric        2       0\n\n\n\nData move 1\n\n# Why my question needs this: sets played and set-1 points are the groups and\n# values for Q2; home win is the outcome for Q3.\nmove1 &lt;- sports %&gt;%\n  mutate(\n    sets = Sets_P1 + Sets_P2,\n    points_set1 = P1_G1 + P2_G1,\n    home_won = HomeWinner == 1\n  )\nshow_change(sports, move1, group = \"sets\")\n\nRows: 7,851 -&gt; 7,851\nsets is a new column: n in each group after.\n# A tibble: 3 × 2\n  sets  after\n  &lt;chr&gt; &lt;int&gt;\n1 3      2406\n2 4      2927\n3 5      2518\n\n\nWhat it does and why my question needs it: I added sets (Sets_P1 + Sets_P2), total points in set 1, and whether the home-listed player won, because my questions use those quantities.\n\n\nData move 2\n\n# Why my question needs this: Q1 compares mean sets across time-of-day bands.\nmove2 &lt;- move1 %&gt;%\n  mutate(\n    hour = as.numeric(str_split(Time, \":\", simplify = TRUE)[, 1]),\n    time_band = if_else(\n      hour &lt; 11, \"Early (before 11:00)\",\n      if_else(hour &lt; 16, \"Middle (11:00-15:59)\", \"Late (16:00 and after)\")\n      ),\n    time_band = factor(\n      time_band,\n      levels = c(\"Early (before 11:00)\", \"Middle (11:00-15:59)\", \"Late (16:00 and after)\")\n    ),\n    sets_f = factor(sets, levels = c(3, 4, 5))\n  )\nshow_change(move1, move2, group = \"time_band\")\n\nRows: 7,851 -&gt; 7,851\ntime_band is a new column: n in each group after.\n# A tibble: 3 × 2\n  time_band              after\n  &lt;chr&gt;                  &lt;int&gt;\n1 Early (before 11:00)    2657\n2 Late (16:00 and after)  2752\n3 Middle (11:00-15:59)    2442\n\n\nWhat it does and why my question needs it: I parsed match start hour from Time and assigned early, middle, and late time bands so Q1 can compare mean sets across similar-sized groups.\n\n\nData move 3\n\n# Why my question needs this: no rows removed; all matches stay in the table.\nmove3 &lt;- move2\n\nWhat it does and why my question needs it: No rows were removed; every match stays in the analysis table."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#figures",
+    "href": "reports/cp_sports_report.html#figures",
+    "title": "Challenge Project: Sports Data",
+    "section": "Figures",
+    "text": "Figures\n\nMean sets per match barely changes across time-of-day bands\n\n\n\n\n\n\n\n\n\nGrammar line: Deliberate coord_cartesian() on y; direct labels on bars.\nWhat it shows: Mean sets per match is about 4.0 in every band (n ≈ 2,657, 2,442, and 2,752). Late matches average slightly higher, but the gap is a few hundredths of a set.\n\n\nPoints in set 1: individuals versus resampled means\n\n\n\n\n\n\n\n\n\nGrammar line: Compared to what—individual spread versus resampled group means, same axes (I6, I3).\nWhat it shows: Single matches range from about 11 to 44 points in set 1. Resampled means for 3-, 4-, and 5-set matches sit close together near 18–19 points, so differences of a few tenths are tiny next to match-to-match variation.\n\n\nHome win share by number of sets\n\n\n\n\n\n\n\n\n\nGrammar line: Percent axis, 50% reference line, direct labels (I4, D3, I6).\nWhat it shows: The home-listed player wins about half of matches whether the match lasts 3, 4, or 5 sets (n = 2,406; 2,927; 2,518). Rates are close to the 50% reference line."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#integrity-audit",
+    "href": "reports/cp_sports_report.html#integrity-audit",
+    "title": "Challenge Project: Sports Data",
+    "section": "Integrity audit",
+    "text": "Integrity audit\n\n\n\n\n\n\n\n\n\nFigure\nCodes it meets (at least two)\nOne fix I made\nWhy\n\n\n\n\nfig1\nI1, I2, P2\ncoord_cartesian(ylim = c(3.92, 4.08))\nSmall differences in means should not fill the whole axis\n\n\nfig2\nI6, I3, P2\nSame y-axis in both facet panels\nReader can compare spread to mean uncertainty directly\n\n\nfig3\nI4, D3, I6\nDashed 50% line and labels with n\nCompares each rate to chance and shows group size\n\n\n\n\nColor check\n\n\n\nfig3: 3 colors. The red-green simulations come from a validated model;\nthe blue-yellow one is an approximation.\n# A tibble: 3 × 3\n  view                      smallest_difference at_least_20\n  &lt;chr&gt;                                   &lt;dbl&gt; &lt;chr&gt;      \n1 Red-green (deuteranopia)                 30.5 Yes        \n2 Red-green (protanopia)                   41.1 Yes        \n3 Blue-yellow (approximate)                29.7 Yes        \n\n\n\n\nBefore and after\n\n\n\n\n\n\n\n\n\n\nHow the change alters what a reader sees: The first version shows proportions without a reference for “about half.” The final version uses percents, a 50% line, a finding headline, and n in labels so readers can judge how close each rate is to even odds."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#limits",
+    "href": "reports/cp_sports_report.html#limits",
+    "title": "Challenge Project: Sports Data",
+    "section": "Limits",
+    "text": "Limits\nThese are associations in one sample of Setka Cup matches. “Home” means the first-listed player, not a true home venue. Time bands are coarse. Point totals in set 1 do not describe full match tactics."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#why-it-matters",
+    "href": "reports/cp_sports_report.html#why-it-matters",
+    "title": "Challenge Project: Sports Data",
+    "section": "Why it matters",
+    "text": "Why it matters\nIf match length and timing barely move set counts or home-listed win rates, scheduling may matter less for competitive balance than other factors—but this dataset cannot test real home-court advantage."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#sources",
+    "href": "reports/cp_sports_report.html#sources",
+    "title": "Challenge Project: Sports Data",
+    "section": "Sources",
+    "text": "Sources\nCassidy, G. (2024, July 17). Setka table tennis dataset – SCORE sports data repository. Scorenetwork.Org. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html\nMy Guided Project script scripts/gp13_scales_facets.R (resampling “clouds” and percent bar charts). I reused its make_clouds() logic in scripts/cp_sports.R.\nCourse slides, Module 12–14 (rates, compared-to-what plots, integrity codes).\nhttps://ggplot2.tidyverse.org/reference/geom_abline.html (used for the 50% reference line)"
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#acknowledgments",
+    "href": "reports/cp_sports_report.html#acknowledgments",
+    "title": "Challenge Project: Sports Data",
+    "section": "Acknowledgments",
+    "text": "Acknowledgments\nNone."
+  },
+  {
+    "objectID": "reports/cp_sports_report.html#ai-use",
+    "href": "reports/cp_sports_report.html#ai-use",
+    "title": "Challenge Project: Sports Data",
+    "section": "AI use",
+    "text": "AI use\nAI use: none."
+  },
+  {
+    "objectID": "reports/gp12_report.html",
+    "href": "reports/gp12_report.html",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "",
+    "text": "Fairness: Diabetes Hospital. Each row is one hospital encounter. There are 5,000 rows. Sports: Setka Cup table tennis. Each row is one match between two players. There are 10,000 rows.\n\nput_in_place(\"fairness.csv\", \"data/tidy\")\nput_in_place(\"sports.csv\", \"data/sports\")\n\nfairness &lt;- read_csv(\"data/tidy/fairness.csv\", show_col_types = FALSE)\nsports &lt;- read_csv(\"data/sports/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness) || looks_damaged(sports)) {\n  stop(\"One of your data files looks damaged (each row in one column): it \",\n       \"may have been re-saved by a spreadsheet app. Ask your instructor \",\n       \"for a fresh copy.\", call. = FALSE)\n}\n\n# Your columns\nglimpse(fairness)\n\nRows: 5,000\nColumns: 22\n$ encounter_id        &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,…\n$ race                &lt;chr&gt; \"AfricanAmerican\", \"Caucasian\", \"AfricanAmerican\",…\n$ gender              &lt;chr&gt; \"Male\", \"Male\", \"Male\", \"Male\", \"Female\", \"Female\"…\n$ age                 &lt;chr&gt; \"Over 60 years\", \"30-60 years\", \"Over 60 years\", \"…\n$ time_in_hospital    &lt;dbl&gt; 5, 3, 3, 3, 4, 5, 4, 7, 3, 6, 4, 5, 6, 2, 4, 11, 4…\n$ num_lab_procedures  &lt;dbl&gt; 56, 70, 81, 12, 2, 64, 9, 55, 43, 31, 80, 71, 61, …\n$ num_procedures      &lt;dbl&gt; 0, 6, 2, 1, 2, 1, 0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0,…\n$ num_medications     &lt;dbl&gt; 15, 24, 17, 19, 13, 9, 8, 7, 13, 11, 14, 19, 8, 22…\n$ number_diagnoses    &lt;dbl&gt; 5, 9, 9, 7, 6, 6, 6, 7, 7, 7, 9, 9, 5, 3, 9, 9, 9,…\n$ primary_diagnosis   &lt;chr&gt; \"Other\", \"Other\", \"Other\", \"Other\", \"Other\", \"Othe…\n$ max_glu_serum       &lt;chr&gt; \"None\", \"None\", \"None\", \"Norm\", \"None\", \"None\", \"&gt;…\n$ A1Cresult           &lt;chr&gt; \"None\", \"None\", \"&gt;7\", \"None\", \"None\", \"None\", \"Non…\n$ insulin             &lt;chr&gt; \"Steady\", \"No\", \"Up\", \"No\", \"No\", \"No\", \"No\", \"No\"…\n$ change              &lt;chr&gt; \"Ch\", \"No\", \"Ch\", \"No\", \"No\", \"No\", \"Ch\", \"No\", \"C…\n$ diabetesMed         &lt;chr&gt; \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"N…\n$ medicare            &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FAL…\n$ medicaid            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, F…\n$ had_emergency       &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FA…\n$ had_inpatient_days  &lt;lgl&gt; TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE…\n$ had_outpatient_days &lt;lgl&gt; FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE, FAL…\n$ readmitted          &lt;chr&gt; \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"NO\"…\n$ readmit_30_days     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,…\n\nglimpse(sports)\n\nRows: 7,851\nColumns: 18\n$ X          &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …\n$ Date       &lt;chr&gt; \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2…\n$ Time       &lt;time&gt; 01:05:00, 01:25:00, 01:35:00, 01:55:00, 02:05:00, 02:30:00…\n$ Player1    &lt;chr&gt; \"Marchuk M.\", \"Sokolov S.\", \"Samofal Y.\", \"Kyilo V.\", \"Poly…\n$ Player2    &lt;chr&gt; \"Polysynskyi M.\", \"Sachuk S.\", \"Bambutsa R.\", \"Chernyshov D…\n$ Sets_P1    &lt;dbl&gt; 3, 0, 3, 3, 3, 2, 3, 3, 0, 2, 3, 3, 3, 3, 0, 2, 3, 3, 3, 1,…\n$ Sets_P2    &lt;dbl&gt; 1, 3, 1, 1, 0, 3, 1, 2, 3, 3, 0, 2, 2, 2, 3, 3, 2, 2, 1, 3,…\n$ P1_G1      &lt;dbl&gt; 11, 12, 4, 6, 12, 11, 11, 11, 9, 9, 11, 11, 11, 11, 3, 10, …\n$ P2_G1      &lt;dbl&gt; 8, 14, 11, 11, 10, 9, 8, 8, 11, 11, 6, 7, 5, 7, 11, 12, 5, …\n$ P1_G2      &lt;dbl&gt; 11, 8, 11, 11, 11, 11, 11, 7, 9, 5, 13, 12, 13, 11, 3, 8, 1…\n$ P2_G2      &lt;dbl&gt; 6, 11, 5, 1, 9, 9, 7, 11, 11, 11, 11, 10, 11, 5, 11, 11, 8,…\n$ P1_G3      &lt;dbl&gt; 6, 5, 11, 15, 11, 5, 3, 11, 8, 11, 11, 5, 7, 9, 9, 11, 9, 1…\n$ P2_G3      &lt;dbl&gt; 11, 11, 6, 13, 6, 11, 11, 3, 11, 7, 3, 11, 11, 11, 11, 7, 1…\n$ P1_G4      &lt;dbl&gt; 11, NA, 11, 11, NA, 10, 11, 9, NA, 11, NA, 6, 8, 8, NA, 11,…\n$ P2_G4      &lt;dbl&gt; 8, NA, 9, 7, NA, 12, 9, 11, NA, 6, NA, 11, 11, 11, NA, 5, 1…\n$ P1_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 0, NA, 11, NA, 9, NA, 11, 11, 12, NA, 8…\n$ P2_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 11, NA, 9, NA, 11, NA, 9, 8, 10, NA, 11…\n$ HomeWinner &lt;dbl&gt; 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0,…\n\n# PART A · FAIRNESS ==========================================================\n\n# A0 · Your group and your outcome ------------------------------------------\n# Session 1, slide 17: \"My outcome is time_in_hospital &gt;= 5. My group is age\"\n# YOUR TURN: replace \"replace me\" with your group column (no quotes), and\n# FALSE with a TRUE/FALSE condition for your outcome. Examples (use YOUR\n# columns; the Guided Project page lists them for every class dataset):\n#   group = sex,           has_outcome = income == \"&gt;50K\"\n#   group = age,           has_outcome = readmit_30_days == 1"
+  },
+  {
+    "objectID": "reports/gp12_report.html#my-data",
+    "href": "reports/gp12_report.html#my-data",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "",
+    "text": "Fairness: Diabetes Hospital. Each row is one hospital encounter. There are 5,000 rows. Sports: Setka Cup table tennis. Each row is one match between two players. There are 10,000 rows.\n\nput_in_place(\"fairness.csv\", \"data/tidy\")\nput_in_place(\"sports.csv\", \"data/sports\")\n\nfairness &lt;- read_csv(\"data/tidy/fairness.csv\", show_col_types = FALSE)\nsports &lt;- read_csv(\"data/sports/sports.csv\", show_col_types = FALSE)\n\nif (looks_damaged(fairness) || looks_damaged(sports)) {\n  stop(\"One of your data files looks damaged (each row in one column): it \",\n       \"may have been re-saved by a spreadsheet app. Ask your instructor \",\n       \"for a fresh copy.\", call. = FALSE)\n}\n\n# Your columns\nglimpse(fairness)\n\nRows: 5,000\nColumns: 22\n$ encounter_id        &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,…\n$ race                &lt;chr&gt; \"AfricanAmerican\", \"Caucasian\", \"AfricanAmerican\",…\n$ gender              &lt;chr&gt; \"Male\", \"Male\", \"Male\", \"Male\", \"Female\", \"Female\"…\n$ age                 &lt;chr&gt; \"Over 60 years\", \"30-60 years\", \"Over 60 years\", \"…\n$ time_in_hospital    &lt;dbl&gt; 5, 3, 3, 3, 4, 5, 4, 7, 3, 6, 4, 5, 6, 2, 4, 11, 4…\n$ num_lab_procedures  &lt;dbl&gt; 56, 70, 81, 12, 2, 64, 9, 55, 43, 31, 80, 71, 61, …\n$ num_procedures      &lt;dbl&gt; 0, 6, 2, 1, 2, 1, 0, 0, 0, 2, 0, 0, 0, 2, 1, 3, 0,…\n$ num_medications     &lt;dbl&gt; 15, 24, 17, 19, 13, 9, 8, 7, 13, 11, 14, 19, 8, 22…\n$ number_diagnoses    &lt;dbl&gt; 5, 9, 9, 7, 6, 6, 6, 7, 7, 7, 9, 9, 5, 3, 9, 9, 9,…\n$ primary_diagnosis   &lt;chr&gt; \"Other\", \"Other\", \"Other\", \"Other\", \"Other\", \"Othe…\n$ max_glu_serum       &lt;chr&gt; \"None\", \"None\", \"None\", \"Norm\", \"None\", \"None\", \"&gt;…\n$ A1Cresult           &lt;chr&gt; \"None\", \"None\", \"&gt;7\", \"None\", \"None\", \"None\", \"Non…\n$ insulin             &lt;chr&gt; \"Steady\", \"No\", \"Up\", \"No\", \"No\", \"No\", \"No\", \"No\"…\n$ change              &lt;chr&gt; \"Ch\", \"No\", \"Ch\", \"No\", \"No\", \"No\", \"Ch\", \"No\", \"C…\n$ diabetesMed         &lt;chr&gt; \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"Yes\", \"No\", \"Yes\", \"N…\n$ medicare            &lt;lgl&gt; FALSE, TRUE, FALSE, FALSE, FALSE, TRUE, FALSE, FAL…\n$ medicaid            &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, F…\n$ had_emergency       &lt;lgl&gt; FALSE, FALSE, FALSE, FALSE, FALSE, FALSE, TRUE, FA…\n$ had_inpatient_days  &lt;lgl&gt; TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, FALSE, TRUE…\n$ had_outpatient_days &lt;lgl&gt; FALSE, FALSE, FALSE, TRUE, TRUE, FALSE, FALSE, FAL…\n$ readmitted          &lt;chr&gt; \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"&gt;30\", \"&gt;30\", \"NO\", \"NO\"…\n$ readmit_30_days     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0,…\n\nglimpse(sports)\n\nRows: 7,851\nColumns: 18\n$ X          &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, …\n$ Date       &lt;chr&gt; \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2022\", \"6/10/2…\n$ Time       &lt;time&gt; 01:05:00, 01:25:00, 01:35:00, 01:55:00, 02:05:00, 02:30:00…\n$ Player1    &lt;chr&gt; \"Marchuk M.\", \"Sokolov S.\", \"Samofal Y.\", \"Kyilo V.\", \"Poly…\n$ Player2    &lt;chr&gt; \"Polysynskyi M.\", \"Sachuk S.\", \"Bambutsa R.\", \"Chernyshov D…\n$ Sets_P1    &lt;dbl&gt; 3, 0, 3, 3, 3, 2, 3, 3, 0, 2, 3, 3, 3, 3, 0, 2, 3, 3, 3, 1,…\n$ Sets_P2    &lt;dbl&gt; 1, 3, 1, 1, 0, 3, 1, 2, 3, 3, 0, 2, 2, 2, 3, 3, 2, 2, 1, 3,…\n$ P1_G1      &lt;dbl&gt; 11, 12, 4, 6, 12, 11, 11, 11, 9, 9, 11, 11, 11, 11, 3, 10, …\n$ P2_G1      &lt;dbl&gt; 8, 14, 11, 11, 10, 9, 8, 8, 11, 11, 6, 7, 5, 7, 11, 12, 5, …\n$ P1_G2      &lt;dbl&gt; 11, 8, 11, 11, 11, 11, 11, 7, 9, 5, 13, 12, 13, 11, 3, 8, 1…\n$ P2_G2      &lt;dbl&gt; 6, 11, 5, 1, 9, 9, 7, 11, 11, 11, 11, 10, 11, 5, 11, 11, 8,…\n$ P1_G3      &lt;dbl&gt; 6, 5, 11, 15, 11, 5, 3, 11, 8, 11, 11, 5, 7, 9, 9, 11, 9, 1…\n$ P2_G3      &lt;dbl&gt; 11, 11, 6, 13, 6, 11, 11, 3, 11, 7, 3, 11, 11, 11, 11, 7, 1…\n$ P1_G4      &lt;dbl&gt; 11, NA, 11, 11, NA, 10, 11, 9, NA, 11, NA, 6, 8, 8, NA, 11,…\n$ P2_G4      &lt;dbl&gt; 8, NA, 9, 7, NA, 12, 9, 11, NA, 6, NA, 11, 11, 11, NA, 5, 1…\n$ P1_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 0, NA, 11, NA, 9, NA, 11, 11, 12, NA, 8…\n$ P2_G5      &lt;dbl&gt; NA, NA, NA, NA, NA, 11, NA, 9, NA, 11, NA, 9, 8, 10, NA, 11…\n$ HomeWinner &lt;dbl&gt; 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0,…\n\n# PART A · FAIRNESS ==========================================================\n\n# A0 · Your group and your outcome ------------------------------------------\n# Session 1, slide 17: \"My outcome is time_in_hospital &gt;= 5. My group is age\"\n# YOUR TURN: replace \"replace me\" with your group column (no quotes), and\n# FALSE with a TRUE/FALSE condition for your outcome. Examples (use YOUR\n# columns; the Guided Project page lists them for every class dataset):\n#   group = sex,           has_outcome = income == \"&gt;50K\"\n#   group = age,           has_outcome = readmit_30_days == 1"
+  },
+  {
+    "objectID": "reports/gp12_report.html#part-a-fairness",
+    "href": "reports/gp12_report.html#part-a-fairness",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "Part A · Fairness",
+    "text": "Part A · Fairness\nMy group: Age My outcome: time_in_hospital &gt;= 5.\nQuestion A: “Of each age group, what share has the outcome of time_in_hospital &gt;= 5?” Question B: “Of everyone with time_in_hospital &gt;= 5, what share is each age group?”\n\nA0 · My group and my outcome\n\na_data &lt;- fairness %&gt;%\n  mutate(\n    group = age,\n    has_outcome = time_in_hospital &gt;= 5\n  )\n\na_data %&gt;%\n  count(group, has_outcome) %&gt;%\n  print(n = Inf)\n\n# A tibble: 6 × 3\n  group               has_outcome     n\n  &lt;chr&gt;               &lt;lgl&gt;       &lt;int&gt;\n1 30 years or younger FALSE         106\n2 30 years or younger TRUE           35\n3 30-60 years         FALSE        1012\n4 30-60 years         TRUE          499\n5 Over 60 years       FALSE        1962\n6 Over 60 years       TRUE         1386\n\n\n\n\nA1 · The rate within each group (question A)\n\na1 &lt;- ggplot(a_data, aes(y = group, fill = has_outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(x = \"Share of the group\", y = NULL, fill = \"Has the outcome\")\n\nshow_plot(a1)\n\n\n\n\n\n\n\nFigure 1: Share of each group with the outcome.\n\n\n\n\n\nI would guess that older people would have a longer time in the hospital, so I expect the highest rate to be in the older age groups. The plot shows that people over 60 have the highest share of time_in_hospital &gt;= 5, while people under 30 have the lowest share. People between 30 and 60 years sit in between. This makes groups of different sizes comparable because it brings all groups to the same scale instead of being different just because there is more people in one group or the other.\n\n\nA2 · Rates with their standard error\n\na2_rates &lt;- a_data %&gt;%\n  drop_na(has_outcome) %&gt;%\n  group_by(group) %&gt;%\n  summarize(\n    n = n(),\n    rate = mean(has_outcome),\n    se = sqrt(rate * (1-rate) / n)\n  )\n\na2 &lt;- ggplot(a2_rates,\n             aes(x = rate, y = group,\n                 xmin = rate - se,\n                 xmax = rate + se)) +\n  geom_pointrange() +\n  # Many groups, and the labels touch the points? Keep every group, and use\n  # vjust = -0.8, size = 3 instead of nudge_y = 0.3.\n  geom_text(aes(label = paste(\"n =\", n)), nudge_y = 0.3) +\n  labs(x = \"Rate (share of the group with the outcome)\", y = NULL)\n\nshow_plot(a2)\n\n\n\n\n\n\n\nFigure 2: Rate in each group, with ± one standard error and the group size.\n\n\n\n\n\nThe youngest group has the widest range. It tells the reader that even though the group is small, it has a high variability in th e outcome. One or two outliers can already have a significant impact on the results.\n\n\nA3 · Zoom or filter?\n\na3_table &lt;- a_data %&gt;%\n  count(group) %&gt;%\n  arrange(desc(n))\na3_table\n\n# A tibble: 3 × 2\n  group                   n\n  &lt;chr&gt;               &lt;int&gt;\n1 Over 60 years        3348\n2 30-60 years          1511\n3 30 years or younger   141\n\na3_start &lt;- 120\n\na3_counts &lt;- ggplot(a_data, aes(y = group)) +\n  geom_bar() +\n  labs(x = \"Count\", y = NULL)\n\na3_zoom &lt;- a3_counts +\n  coord_cartesian(xlim = c(a3_start, max(a3_table$n)), expand = FALSE)\n\n# A warning about removed rows here is expected (Session 2, slide 5).\na3_filter &lt;- a3_counts +\n  scale_x_continuous(limits = c(a3_start, max(a3_table$n)))\n\n# Lie Factor (Tufte, 2001, p. 57) of the zoomed plot, largest vs smallest\n# group: how many times the picture exaggerates the difference.\na3_largest &lt;- max(a3_table$n)\na3_smallest &lt;- min(a3_table$n)\na3_lie_factor &lt;-\n  ((a3_largest - a3_start) / (a3_smallest - a3_start)) /\n  (a3_largest / a3_smallest)\na3_lie_factor\n\n[1] 6.47363\n\nshow_plot(a3_counts)\nshow_plot(a3_zoom)\nshow_plot(a3_filter)\n\n\n\n\n\n\n\n\n\n\n\n(a) From 0\n\n\n\n\n\n\n\n\n\n\n\n(b) Zoomed\n\n\n\n\n\n\n\n\n\n\n\n(c) Filtered\n\n\n\n\n\n\n\nFigure 3: Counts per group: from 0, zoomed and filtered.\n\n\n\n\nThe zoomed plot’s Lie Factor (largest vs smallest group) is 6.5.\nThe first version shows the full picture with a normal scale and the whole x axis is shown from 0 up to a little more than the biggest group has. The second plot starts just slightly above the amount of the smallest group. This makes the smallest group look even less represented and is quite misleading. The third plot filters out all of the data and is therefore empty.\n\n\nA4 · Each group’s share of everyone with the outcome (question B)\n\na4_shares &lt;- a_data %&gt;%\n  filter(has_outcome) %&gt;%\n  count(group) %&gt;%\n  mutate(share = n / sum(n))\n\na4 &lt;- ggplot(a4_shares, aes(x = share, y = group)) +\n  geom_col() +\n  labs(x = \"Share of everyone with the outcome\", y = NULL)\n\nshow_plot(a4)\n\n\n\n\n\n\n\nFigure 4: Each group’s share of everyone with the outcome.\n\n\n\n\n\nThey do point in the same direction since the plots always confirm each other. Already in the beginning, the oldest group stood out which was then confirmed throughout."
+  },
+  {
+    "objectID": "reports/gp12_report.html#part-b-sports",
+    "href": "reports/gp12_report.html#part-b-sports",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "Part B · Sports",
+    "text": "Part B · Sports\nMy group, outcome and value: group = the number of of sets played in the match, outcome = the home player won, value = the total points sccored in game 1.\n\nB0 · My group, outcome and value\n\nb_data &lt;- sports %&gt;%\n  mutate(\n    group = factor(Sets_P1 + Sets_P2),\n    has_outcome = HomeWinner == 1,\n    value = P1_G1 + P2_G1\n  )\n\nb_data %&gt;%\n  count(group, has_outcome) %&gt;%\n  print(n = Inf)\n\n# A tibble: 6 × 3\n  group has_outcome     n\n  &lt;fct&gt; &lt;lgl&gt;       &lt;int&gt;\n1 3     FALSE        1200\n2 3     TRUE         1206\n3 4     FALSE        1478\n4 4     TRUE         1449\n5 5     FALSE        1274\n6 5     TRUE         1244\n\nsummary(b_data$value)\n\n   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. \n  11.00   17.00   18.00   18.69   20.00   44.00 \n\n\n\n\nB1 · The rate within each group\n\nb1 &lt;- ggplot(b_data, aes(y = group, fill = has_outcome)) +\n  geom_bar(position = \"fill\") +\n  labs(x = \"Share of the group\", y = \"Sets played\", fill = \"Home player won\")\n\nshow_plot(b1)\n\n\n\n\n\n\n\nFigure 5: Share of each group with the outcome.\n\n\n\n\n\nThe home player won about 50% of the matches (50.1%) in the 3-set matches, 49.5% in the 4-set matches, and 49.4% in the 5-set matches, so the link of the matches shows almost no connection to who wins. I use shares because the groups are of different sizes and it makes them comparable.\n\n\nB2 · A mean with its two spreads\n\nb2_summary &lt;- b_data %&gt;%\n  drop_na(value) %&gt;%\n  group_by(group) %&gt;%\n  summarize(\n    n = n(),\n    mean = mean(value),\n    sd = sd(value),\n    se = sd / sqrt(n)\n  )\n\nb2 &lt;- ggplot(b2_summary,\n             aes(x = mean, y = group,\n                 xmin = mean - se,\n                 xmax = mean + se)) +\n  geom_pointrange() +\n  geom_text(aes(label = paste(\"n =\", n)), nudge_y = 0.3) +\n  labs(x = \"Mean points in game 1\", y = \"Sets played\")\n\n\nshow_plot(b2)\n\n\n\n\n\n\n\nFigure 6: Mean in each group, with ± one standard error and group size.\n\n\n\n\n\n\n\n\n\nTable 1: Group size, mean, sd and se.\n\n\n\n\n\n\ngroup\nn\nmean\nsd\nse\n\n\n\n\n3\n2406\n18.460\n3.212\n0.065\n\n\n4\n2927\n18.784\n3.226\n0.060\n\n\n5\n2518\n18.795\n3.236\n0.064\n\n\n\n\n\n\n\n\nThe mean of game 1 is about 18.5 points for 3-set matches and about 18.8 points for 4- and 5-set matches, a gap of about 0.3 points. This gap is large compared to the se (each bar is only about ±0.06 points wide, and the 3-set bar does not overlap the other two), so it is unlikely to be just sampling noise. We should take from this that there is a small, fairly clear difference between the averages, not a difference that would let anyone predict the length of a match from its first game.\n\n\nB3 · Zoom or filter?\n\nb3_table &lt;- b_data %&gt;%\n  count(group) %&gt;%\n  arrange(desc(n))\nb3_table\n\n# A tibble: 3 × 2\n  group     n\n  &lt;fct&gt; &lt;int&gt;\n1 4      2927\n2 5      2518\n3 3      2406\n\nb3_start &lt;- floor(min(b3_table$n) / 2)\n\nb3_counts &lt;- ggplot(b_data, aes(y = group)) +\n  geom_bar() +\n  labs(x = \"Count\", y = \"Sets played\")\n\nb3_zoom &lt;- b3_counts +\n  coord_cartesian(xlim = c(b3_start, max(b3_table$n)), expand = FALSE)\n\nb3_filter &lt;- b3_counts +\n  scale_x_continuous(limits = c(b3_start, max(b3_table$n)))\n\nb3_lie_factor &lt;-\n  ((max(b3_table$n) - b3_start) / (min(b3_table$n) - b3_start)) /\n  (max(b3_table$n) / min(b3_table$n))\nb3_lie_factor\n\n[1] 1.177998\n\nshow_plot(b3_zoom)\nshow_plot(b3_filter)\n\n\n\n\n\n\n\n\n\n\n\n(a) Zoomed\n\n\n\n\n\n\n\n\n\n\n\n(b) Filtered\n\n\n\n\n\n\n\nFigure 7: Counts per group: zoomed and filtered.\n\n\n\n\nThe Lie Factor of your zoomed plot is 1.18. The zoomed plot makes the 4 matches seem much more common than the other two even though they are pretty close. The filtered version removes the bars completely because they start at 0, which is outside of the limits.\n\n\nB4 · Each group’s share of everyone with the outcome\n\nb4_shares &lt;- b_data %&gt;%\n  filter(has_outcome) %&gt;%\n  count(group) %&gt;%\n  mutate(share = n / sum(n))\n\nb4 &lt;- ggplot(b4_shares, aes(x = share, y = group)) +\n  geom_col() +\n  labs(x = \"Share of all home wins\", y = \"Sets played\")\n\nshow_plot(b4)\n\n\n\n\n\n\n\nFigure 8: Each group’s share of everyone with the outcome.\n\n\n\n\n\nB4 does not point in the same direction as B1. B1 shows almost no difference while B4 shows that 4-set matches have the largest share. This is more likely because there are more 4-set matches in total, so they make up the biggest part of the home wins just because they are the biggest group."
+  },
+  {
+    "objectID": "reports/gp12_report.html#checks",
+    "href": "reports/gp12_report.html#checks",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "Checks",
+    "text": "Checks\n\n\n\n\nTable 2: Every task’s check, at the time this page was rendered.\n\n\n\n\n\n\ntask\nstatus\n\n\n\n\nA0\nPASS\n\n\nA1\nPASS\n\n\nA2\nPASS\n\n\nA3\nPASS\n\n\nA4\nPASS\n\n\nB0\nPASS\n\n\nB1\nPASS\n\n\nB2\nPASS\n\n\nB3\nPASS\n\n\nB4\nPASS"
+  },
+  {
+    "objectID": "reports/gp12_report.html#ai-use",
+    "href": "reports/gp12_report.html#ai-use",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "AI use",
+    "text": "AI use\nNo AI used."
+  },
+  {
+    "objectID": "reports/gp12_report.html#references",
+    "href": "reports/gp12_report.html#references",
+    "title": "Guided Project: Statistical Transformations and Coordinate Systems",
+    "section": "References",
+    "text": "References\nFairness: Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999-2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.\nSports: Cassidy, G. (2024, July 17). Setka table tennis dataset – SCORE sports data repository. Scorenetwork.Org. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html"
+  },
+  {
+    "objectID": "reports/sports_report.html",
+    "href": "reports/sports_report.html",
+    "title": "Sports Data report: your title here",
+    "section": "",
+    "text": "Which question do you ask about your sport, and why does it matter? Name the groups (your grouping variable) that you compare."
+  },
+  {
+    "objectID": "reports/sports_report.html#question-and-context",
+    "href": "reports/sports_report.html#question-and-context",
+    "title": "Sports Data report: your title here",
+    "section": "",
+    "text": "Which question do you ask about your sport, and why does it matter? Name the groups (your grouping variable) that you compare."
+  },
+  {
+    "objectID": "reports/sports_report.html#data",
+    "href": "reports/sports_report.html#data",
+    "title": "Sports Data report: your title here",
+    "section": "2. Data",
+    "text": "2. Data\nSource and APA citation (from the dataset’s page in the SCORE Sports Data Repository), what one row represents, and the sample size.\n\n\nCode\nlibrary(tidyverse)\n\n# Read the tidy CSV that your script in scripts/ wrote to data/tidy/\nmy_data &lt;- read_csv(\"../data/tidy/your_file.csv\")"
+  },
+  {
+    "objectID": "reports/sports_report.html#tidying-summary",
+    "href": "reports/sports_report.html#tidying-summary",
+    "title": "Sports Data report: your title here",
+    "section": "3. Tidying summary",
+    "text": "3. Tidying summary\nSummarize in a few sentences which problems you fixed and how; link to your script, for example scripts/02_tidy_sports.R."
+  },
+  {
+    "objectID": "reports/sports_report.html#figures",
+    "href": "reports/sports_report.html#figures",
+    "title": "Sports Data report: your title here",
+    "section": "4. Figures",
+    "text": "4. Figures\nThree figures. Under each, explain your design choices (geom, mappings, scales, facets, colors). Give each figure fig-cap and fig-alt."
+  },
+  {
+    "objectID": "reports/sports_report.html#what-the-figures-show",
+    "href": "reports/sports_report.html#what-the-figures-show",
+    "title": "Sports Data report: your title here",
+    "section": "5. What the figures show",
+    "text": "5. What the figures show\nDescribe the patterns and differences that the figures show."
+  },
+  {
+    "objectID": "reports/sports_report.html#limitations",
+    "href": "reports/sports_report.html#limitations",
+    "title": "Sports Data report: your title here",
+    "section": "6. Limitations",
+    "text": "6. Limitations\nProvenance of the data, small groups (fewer than 30 rows), and what the data cannot tell us."
+  },
+  {
+    "objectID": "reports/sports_report.html#references",
+    "href": "reports/sports_report.html#references",
+    "title": "Sports Data report: your title here",
+    "section": "7. References",
+    "text": "7. References\nAPA references: the dataset, the SCORE Sports Data Repository, and any other sources you used."
+  },
+  {
+    "objectID": "reports/sports_report.html#ai-use-statement",
+    "href": "reports/sports_report.html#ai-use-statement",
+    "title": "Sports Data report: your title here",
+    "section": "8. AI-use statement",
+    "text": "8. AI-use statement\nState whether and how you used AI tools, following the course policy."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#questions",
+    "href": "presentations/cp_sports_slides.html#questions",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Question(s)",
+    "text": "Question(s)\n\nDoes mean sets per match differ by time of day?\nDoes mean points in set 1 differ for 3-, 4-, and 5-set matches?\nDoes the home-listed player’s win share differ by match length?"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#data",
+    "href": "presentations/cp_sports_slides.html#data",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Data",
+    "text": "Data\nSetka Cup table tennis (SCORE). One row = one match. 7,851 rows; after moves, 7,851."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#mean-sets-and-time-of-day",
+    "href": "presentations/cp_sports_slides.html#mean-sets-and-time-of-day",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Mean sets and time of day",
+    "text": "Mean sets and time of day"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#points-in-set-1-spread-vs-means",
+    "href": "presentations/cp_sports_slides.html#points-in-set-1-spread-vs-means",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Points in set 1: spread vs means",
+    "text": "Points in set 1: spread vs means"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#home-listed-win-rate-by-sets",
+    "href": "presentations/cp_sports_slides.html#home-listed-win-rate-by-sets",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Home-listed win rate by sets",
+    "text": "Home-listed win rate by sets"
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "href": "presentations/cp_sports_slides.html#what-it-shows-and-its-limits",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "What it shows, and its limits",
+    "text": "What it shows, and its limits\n\nDifferences are small; plots show what is in this sample, not universal rules.\nHome-listed is not necessarily the player at home.\nPlayer names are not shown (privacy)."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#why-it-matters",
+    "href": "presentations/cp_sports_slides.html#why-it-matters",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Why it matters",
+    "text": "Why it matters\nScheduling and match format may matter less for competitiveness than assumed if sets and win rates barely move with time of day."
+  },
+  {
+    "objectID": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "href": "presentations/cp_sports_slides.html#sources-and-ai-use",
+    "title": "Setka Cup matches: sets, time of day, and home-listed wins",
+    "section": "Sources and AI use",
+    "text": "Sources and AI use\n\nCassidy, G. (2024). Setka table tennis dataset. SCORE. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html\nAI use: none."
   },
   {
     "objectID": "presentations/gp13_slides.html#question",
@@ -350,11 +588,25 @@
     "text": "Data\n\n\nFairness: Diabetes Hospital, 1999-2008. One row is one hospital encounter of a patient with diabetes. My file has 5,000 rows.\nSports: Setka Cup table tennis. One row is one match. My file has 7,851 rows."
   },
   {
-    "objectID": "presentations/gp13_slides.html#write-your-headline",
-    "href": "presentations/gp13_slides.html#write-your-headline",
-    "title": "WRITE: your title",
-    "section": "WRITE: your headline",
-    "text": "WRITE: your headline\n\n\n\nFigure 2"
+    "objectID": "presentations/gp13_slides.html#older-patients-more-often-stay-5-days-or-more-in-every-race",
+    "href": "presentations/gp13_slides.html#older-patients-more-often-stay-5-days-or-more-in-every-race",
+    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
+    "section": "Older patients more often stay 5 days or more, in every race",
+    "text": "Older patients more often stay 5 days or more, in every race\n\n\n\nFigure 1"
+  },
+  {
+    "objectID": "presentations/gp13_slides.html#compared-to-what-group-means-barely-differ-next-to-single-encounters",
+    "href": "presentations/gp13_slides.html#compared-to-what-group-means-barely-differ-next-to-single-encounters",
+    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
+    "section": "Compared to what? Group means barely differ next to single encounters",
+    "text": "Compared to what? Group means barely differ next to single encounters\n\n\nFigure 2"
+  },
+  {
+    "objectID": "presentations/gp13_slides.html#quick-change-of-scenery-in-table-tennis-the-home-player-wins-about-half-of-all-matches",
+    "href": "presentations/gp13_slides.html#quick-change-of-scenery-in-table-tennis-the-home-player-wins-about-half-of-all-matches",
+    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
+    "section": "Quick change of scenery: In table tennis, the home player wins about half of all matches",
+    "text": "Quick change of scenery: In table tennis, the home player wins about half of all matches\n\n\nFigure 3"
   },
   {
     "objectID": "presentations/gp13_slides.html#what-it-shows-and-its-limits",
@@ -369,40 +621,5 @@
     "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
     "section": "Sources and AI use",
     "text": "Sources and AI use\n\nFairness: Clore, J., Cios, K., DeShazo, J., & Strack, B. (2014). Diabetes 130-US Hospitals for Years 1999-2008 [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5230J.\nSports: Cassidy, G. (2024, July 17). Setka table tennis dataset – SCORE sports data repository. Scorenetwork.Org. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html\n\nAI use: None"
-  },
-  {
-    "objectID": "presentations/gp13_slides.html#older-patients-more-often-stay-5-days-or-more-in-every-gender",
-    "href": "presentations/gp13_slides.html#older-patients-more-often-stay-5-days-or-more-in-every-gender",
-    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and gender",
-    "section": "Older patients more often stay 5 days or more, in every gender",
-    "text": "Older patients more often stay 5 days or more, in every gender\n\n\n\nFigure 2"
-  },
-  {
-    "objectID": "presentations/gp13_slides.html#compared-to-what-group-means-barely-differ-next-to-single-encounters",
-    "href": "presentations/gp13_slides.html#compared-to-what-group-means-barely-differ-next-to-single-encounters",
-    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
-    "section": "Compared to what? Group means barely differ next to single encounters",
-    "text": "Compared to what? Group means barely differ next to single encounters\n\n\nFigure 2"
-  },
-  {
-    "objectID": "presentations/gp13_slides.html#in-table-tennis-the-home-player-wins-about-half-of-all-matches",
-    "href": "presentations/gp13_slides.html#in-table-tennis-the-home-player-wins-about-half-of-all-matches",
-    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
-    "section": "In table tennis, the home player wins about half of all matches",
-    "text": "In table tennis, the home player wins about half of all matches\n\n\nFigure 3"
-  },
-  {
-    "objectID": "presentations/gp13_slides.html#older-patients-more-often-stay-5-days-or-more-in-every-race",
-    "href": "presentations/gp13_slides.html#older-patients-more-often-stay-5-days-or-more-in-every-race",
-    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
-    "section": "Older patients more often stay 5 days or more, in every race",
-    "text": "Older patients more often stay 5 days or more, in every race\n\n\n\nFigure 1"
-  },
-  {
-    "objectID": "presentations/gp13_slides.html#quick-change-of-scenery-in-table-tennis-the-home-player-wins-about-half-of-all-matches",
-    "href": "presentations/gp13_slides.html#quick-change-of-scenery-in-table-tennis-the-home-player-wins-about-half-of-all-matches",
-    "title": "Who stays in the hospital for 5 days or more? Diabetes encounters by age and race",
-    "section": "Quick change of scenery: In table tennis, the home player wins about half of all matches",
-    "text": "Quick change of scenery: In table tennis, the home player wins about half of all matches\n\n\nFigure 3"
   }
 ]

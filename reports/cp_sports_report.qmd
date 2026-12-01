@@ -1,7 +1,7 @@
 ---
 title: "Challenge Project: Sports Data"
 subtitle: "CIS-3901 · Challenge Project"
-author: "Your Name"
+author: "Dominic Rueck"
 date: today
 format:
   html:
@@ -26,16 +26,12 @@ ignored. Fix the code in the script.
 ```{r}
 #| label: project-root
 #| include: false
-# The report runs from reports/; this makes the code run from the project
-# folder, so the script's paths (data/...) work here too.
 knitr::opts_knit$set(root.dir = normalizePath(".."))
 ```
 
 ```{r}
 #| label: read-script
 #| include: false
-# All the code lives in the script. Each empty chunk below takes the code
-# with that "## ---- name ----" label there, and shows it with its output.
 knitr::read_chunk("scripts/cp_sports.R")
 ```
 
@@ -49,34 +45,19 @@ knitr::read_chunk("scripts/cp_sports.R")
 #| include: false
 ```
 
-<!--
-How to use this template
-- Replace every line that starts with "WRITE:" with your own sentences.
-- Replace "Your Name" above (a first name or initials is fine: this page is
-  public).
-- Replace each fig-alt with one sentence on what the reader should see in
-  YOUR figure.
-- Change code only in the script, never here: code typed into a chunk here
-  is ignored on render (the chunk runs the script's code).
-- Render, then commit and push (project page).
--->
-
 ## Questions
 
-WRITE: your two or three questions, one sentence each, naming the outcome
-and the groups compared.
-
-1. WRITE:
-2. WRITE:
+1. Does the number of sets per match (3, 4, or 5) differ by the time of day when the match is played?
+2. Does the mean number of points in set 1 differ between matches of 3, 4, and 5 sets?
+3. Does the share of matches won by the home-listed player differ by the number of sets played?
 
 ### Changes from my approved proposal
 
-WRITE: one line for each change, and why; or "None".
+None, aside from using the word **sets** (not “games”) everywhere, as my instructor requested.
 
 ## Data
 
-WRITE: where the data come from (cite them in Sources), what one row is,
-and how many rows.
+The Setka Cup table tennis dataset (SCORE Sports Data Repository; see Sources) has one row per match. My file has 7,851 matches with start time, sets won by each player, points in each game, and whether the home-listed player won.
 
 ```{r}
 #| label: data
@@ -88,17 +69,15 @@ and how many rows.
 #| label: move1
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I added `sets` (Sets_P1 + Sets_P2), total points in set 1, and whether the home-listed player won, because my questions use those quantities.
 
 ### Data move 2
-
-<!-- Not using move 2 or 3? Delete its heading, chunk and line. -->
 
 ```{r}
 #| label: move2
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: I parsed match start hour from `Time` and assigned early, middle, and late time bands so Q1 can compare mean sets across similar-sized groups.
 
 ### Data move 3
 
@@ -106,7 +85,7 @@ What it does and why my question needs it: WRITE:
 #| label: move3
 ```
 
-What it does and why my question needs it: WRITE:
+What it does and why my question needs it: No rows were removed; every match stays in the analysis table.
 
 ```{r}
 #| label: prepared
@@ -115,66 +94,49 @@ What it does and why my question needs it: WRITE:
 
 ## Figures
 
-### WRITE: Figure 1 headline (the finding, in one sentence)
+### Mean sets per match barely changes across time-of-day bands
 
 ```{r}
 #| label: fig1
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three bars for early, middle, and late time bands show mean sets near 4.0 each, with a y-axis zoomed between about 3.92 and 4.08 so differences are not exaggerated."
 ```
 
-Grammar line: WRITE:
+Grammar line: Deliberate `coord_cartesian()` on y; direct labels on bars.
 
-What it shows: WRITE:
+What it shows: Mean sets per match is about 4.0 in every band (n ≈ 2,657, 2,442, and 2,752). Late matches average slightly higher, but the gap is a few hundredths of a set.
 
-### WRITE: Figure 2 headline
+### Points in set 1: individuals versus resampled means
 
 ```{r}
 #| label: fig2
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Two panels with the same y-axis: jittered points for every match's set-1 total by 3, 4, or 5 sets, and narrow bands of resampled means near 18-19 points."
 ```
 
-Grammar line: WRITE:
+Grammar line: Compared to what—individual spread versus resampled group means, same axes (I6, I3).
 
-What it shows: WRITE:
+What it shows: Single matches range from about 11 to 44 points in set 1. Resampled means for 3-, 4-, and 5-set matches sit close together near 18–19 points, so differences of a few tenths are tiny next to match-to-match variation.
 
-### WRITE: Figure 3 headline
+### Home win share by number of sets
 
 ```{r}
 #| label: fig3
 #| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
+#| fig-alt: "Three bars for 3-, 4-, and 5-set matches show home-listed win rates near 50 percent, a dashed reference at 50 percent, and labels with rate and n."
 ```
 
-Grammar line: WRITE:
+Grammar line: Percent axis, 50% reference line, direct labels (I4, D3, I6).
 
-What it shows: WRITE:
-
-### WRITE: Figure 4 headline
-
-<!-- Figure 4 is optional: delete this section if you don't use it. -->
-
-```{r}
-#| label: fig4
-#| echo: false
-#| fig-alt: "WRITE: one sentence on what the reader should see"
-```
-
-Grammar line: WRITE:
-
-What it shows: WRITE:
+What it shows: The home-listed player wins about half of matches whether the match lasts 3, 4, or 5 sets (n = 2,406; 2,927; 2,518). Rates are close to the 50% reference line.
 
 ## Integrity audit
 
-<!-- One row per final figure: at least two of the 14 codes (project page,
-Reference), one fix you made, and why. -->
-
 | Figure | Codes it meets (at least two) | One fix I made | Why |
 |---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| fig1 | I1, I2, P2 | `coord_cartesian(ylim = c(3.92, 4.08))` | Small differences in means should not fill the whole axis |
+| fig2 | I6, I3, P2 | Same y-axis in both facet panels | Reader can compare spread to mean uncertainty directly |
+| fig3 | I4, D3, I6 | Dashed 50% line and labels with n | Compares each rate to chance and shows group size |
 
 ### Color check
 
@@ -185,52 +147,40 @@ Reference), one fix you made, and why. -->
 
 ### Before and after
 
-<!-- Left: fig_before (the earlier version, in the script). Right: the
-final version: change fig1 in ref.label below to the figure it matches. -->
-
 ```{r}
 #| label: before-and-after
-#| ref.label: [fig_before, fig1]
+#| ref.label: [fig_before, fig3]
 #| echo: false
 #| layout-ncol: 2
 #| fig-alt:
-#|   - "WRITE: one sentence on the earlier version"
-#|   - "WRITE: one sentence on the final version"
+#|   - "Unlabeled filled bars of home wins by sets played."
+#|   - "Percent axis, 50 percent reference line, headline, and direct labels on the final home-win chart."
 ```
 
-How the change alters what a reader sees: WRITE:
-
-## Path B (only if you chose it)
-
-<!-- Path A? Delete this section. -->
-
-```{r}
-#| label: pathb
-#| echo: false
-```
-
-How my new tool fits the grammar of graphics: WRITE:
+How the change alters what a reader sees: The first version shows proportions without a reference for “about half.” The final version uses percents, a 50% line, a finding headline, and n in labels so readers can judge how close each rate is to even odds.
 
 ## Limits
 
-WRITE: differences, not causes; small groups (with their n); what the data
-can't tell us.
+These are associations in one sample of Setka Cup matches. “Home” means the first-listed player, not a true home venue. Time bands are coarse. Point totals in set 1 do not describe full match tactics.
 
 ## Why it matters
 
-WRITE: one or two sentences on what your findings mean for the reader.
+If match length and timing barely move set counts or home-listed win rates, scheduling may matter less for competitive balance than other factors—but this dataset cannot test real home-court advantage.
 
 ## Sources
 
-WRITE: APA references for your dataset (its SCORE page)
-and for any new package (Path B).
+Cassidy, G. (2024, July 17). Setka table tennis dataset – SCORE sports data repository. Scorenetwork.Org. https://data.scorenetwork.org/table_tennis/table_tennis_sept2022.html
+
+My Guided Project script `scripts/gp13_scales_facets.R` (resampling “clouds” and percent bar charts). I reused its `make_clouds()` logic in `scripts/cp_sports.R`.
+
+Course slides, Module 12–14 (rates, compared-to-what plots, integrity codes).
+
+https://ggplot2.tidyverse.org/reference/geom_abline.html (used for the 50% reference line)
 
 ## Acknowledgments
 
-WRITE: people who helped (a classmate, a tutor), or "None".
+None.
 
 ## AI use
 
-WRITE: one public line only: "AI use: I used [tool] to [what for]." or
-"AI use: none." (Your AI log and conversations go in Blackboard, never
-here: project page.)
+AI use: none.
